@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   TKIT PERMATA HATI — BRAND COLOR SYSTEM
+   Derived from the logo (#141923 Obsidian, #009FE3 Sky Cerulean,
+   #D91E2A Crimson Red, #FFFFFF Pure White) and refined for
+   institutional trust + WCAG AA readability.
+   ============================================================ */
+@theme {
+  /* Core Institutional Anchors */
+  --color-primary: #0b2545; /* Deep Midnight Navy-Ink: scrolled header, dark overlays, primary buttons */
+  --color-primary-dark: #081b33; /* Deep Drawer Header & Footer Bar */
+  --color-obsidian: #141923; /* Logo Black: H1/H2 editorial authority */
+
+  /* Logo Vibrant Accents (Disciplined Usage) */
+  --color-sky: #009fe3; /* Logo Sky Cerulean: Social panel, pillar overlays, hover chevrons */
+  --color-sky-deep: #0077b6; /* Accessible Cerulean: Hero Slide 2 overlay, category tags */
+  --color-sky-tint: #eff8fd; /* ~8% Ice-Sky Tint: News surface & Marquee strip */
+  --color-crimson: #d91e2a; /* Logo Crimson Red: Active hero dot, hover arrows, pinpoint highlights */
+
+  /* Supporting Harmonious Accents (Hero Slides & Category Tags only) */
+  --color-emerald: #157a4b; /* Campus/Islamic Green: Hero Slide 4, Tahfidz badge, WhatsApp CTA */
+  --color-gold: #eab308; /* Warm Sports-Uniform Gold: Kreativitas/Seni badge (pair with dark text) */
+
+  /* Clean Editorial Neutrals */
+  --color-canvas: #ffffff;
+  --color-surface: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-body: #475569;
+  --color-muted: #64748b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   BASE
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px; /* keep anchored sections clear of the fixed floating navbar */
+}
+
+/* Let Lenis own smooth scrolling when active (avoids native smooth-scroll conflict) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* zero horizontal overflow guard */
+}
+
+/* ============================================================
+   SIGNATURE MOTION UTILITIES
+   ============================================================ */
+
+/* Seamless infinite leftward marquee (Curriculum pillar band) */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-left 35s linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Snappy institutional modal entrance (180ms, 0ms delay) */
+@keyframes modal-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-scrim {
+  animation: modal-scrim-in 150ms ease-out forwards;
+}
+
+.animate-modal-panel {
+  animation: modal-panel-in 180ms ease-out forwards;
+}
+
+/* Hide scrollbars on mobile snap carousels while keeping scrollability */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft editorial selection, on-brand */
+::selection {
+  background-color: var(--color-sky);
+  color: #ffffff;
+}
+
+/* ============================================================
+   MOTION ACCESSIBILITY — always honor reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
 }
