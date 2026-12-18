@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { CSSProperties, TouchEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { factCards } from "@/data/schoolData";
 import type { FactCard } from "@/data/schoolData";
@@ -12,6 +13,25 @@ import { useSiteUI } from "@/components/site/ui-context";
 import { useHoverOrTap } from "./useHoverOrTap";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
+const CLONE_COUNT = 2;
+const TOTAL_CARDS = factCards.length;
+
+// Pad both ends with 2 cloned cards so mobile peek & tablet 2-card view
+// never reveal empty white space while looping seamlessly in either direction.
+const LOOP_SLIDES: { fact: FactCard; key: string }[] = [
+  ...factCards.slice(-CLONE_COUNT).map((fact, idx) => ({
+    fact,
+    key: `head-clone-${idx}-${fact.figure}`,
+  })),
+  ...factCards.map((fact, idx) => ({
+    fact,
+    key: `real-${idx}-${fact.figure}`,
+  })),
+  ...factCards.slice(0, CLONE_COUNT).map((fact, idx) => ({
+    fact,
+    key: `tail-clone-${idx}-${fact.figure}`,
+  })),
+];
 
 function subscribeDesktop(onChange: () => void) {
   const mql = window.matchMedia(DESKTOP_QUERY);
@@ -84,6 +104,177 @@ function FactCardMosaic({
 }
 
 /**
+ * Seamless infinite-looping carousel for mobile & tablet.
+ * Uses GPU-composited translate3d + cloned boundary cards instead of native
+ * scrollBy/scroll-snap so rapid taps and swipes never overscroll into a blank void.
+ */
+function MobileFactsCarousel() {
+  const [trackIndex, setTrackIndex] = useState(CLONE_COUNT);
+  const [animate, setAnimate] = useState(true);
+  const [dragX, setDragX] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number; locked: "x" | "y" | null } | null>(null);
+
+  const activeDot = ((trackIndex - CLONE_COUNT) % TOTAL_CARDS + TOTAL_CARDS) % TOTAL_CARDS;
+  const isAtClone = trackIndex < CLONE_COUNT || trackIndex >= CLONE_COUNT + TOTAL_CARDS;
+
+  // Whenever the track lands on a boundary clone, silently re-center onto its
+  // identical real card right after the slide animation settles (360ms).
+  useEffect(() => {
+    if (!isAtClone) return;
+    let rafId = 0;
+    const timer = window.setTimeout(() => {
+      const normalized =
+        trackIndex >= CLONE_COUNT + TOTAL_CARDS
+          ? trackIndex - TOTAL_CARDS
+          : trackIndex + TOTAL_CARDS;
+      setAnimate(false);
+      setTrackIndex(normalized);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = window.requestAnimationFrame(() => setAnimate(true));
+      });
+    }, 360);
+
+    return () => {
+      window.clearTimeout(timer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [isAtClone, trackIndex]);
+
+  const stepBy = useCallback((direction: 1 | -1) => {
+    setAnimate(true);
+    setTrackIndex((prev) => {
+      // Guard rapid taps right at the outer clone edge so index never leaves bounds
+      if (direction === 1 && prev >= CLONE_COUNT + TOTAL_CARDS) return prev;
+      if (direction === -1 && prev <= CLONE_COUNT - 1) return prev;
+      return prev + direction;
+    });
+  }, []);
+
+  const jumpToCard = useCallback((index: number) => {
+    setAnimate(true);
+    setTrackIndex(CLONE_COUNT + index);
+  }, []);
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY, locked: null };
+    setAnimate(false);
+  };
+
+  const handleTouchMove = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    const t = e.touches[0];
+    if (!start || !t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+
+    if (!start.locked) {
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+        start.locked = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      }
+    }
+    if (start.locked === "x") {
+      setDragX(dx);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const delta = dragX;
+    setDragX(0);
+    setAnimate(true);
+
+    if (start?.locked === "x" && Math.abs(delta) > 42) {
+      stepBy(delta < 0 ? 1 : -1);
+    }
+  };
+
+  const trackStyle: CSSProperties = {
+    transform: `translate3d(calc(${-trackIndex} * var(--slide-w) + ${dragX}px), 0, 0)`,
+  };
+
+  return (
+    <div className="mt-10">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
+            Geser atau gunakan tombol
+          </p>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-white/85 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-primary shadow-xs">
+            {activeDot + 1} / {TOTAL_CARDS}
+          </span>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => stepBy(-1)}
+            aria-label="Kartu keunggulan sebelumnya"
+            className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-primary/15 bg-white/90 text-primary transition-colors hover:border-sky hover:text-sky active:scale-95"
+          >
+            <ChevronLeft strokeWidth={1.6} className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => stepBy(1)}
+            aria-label="Kartu keunggulan berikutnya"
+            className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-primary/15 bg-white/90 text-primary transition-colors hover:border-sky hover:text-sky active:scale-95"
+          >
+            <ChevronRight strokeWidth={1.6} className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Viewport clipping track — CSS custom property keeps step width exact across breakpoints */}
+      <div
+        className="-mx-5 overflow-hidden px-5 pb-4 touch-pan-y [--slide-w:86%] sm:[--slide-w:56%] md:[--slide-w:46%]"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+      >
+        <div
+          style={trackStyle}
+          className={`flex will-change-transform ${
+            animate
+              ? "transition-transform duration-350 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
+              : "transition-none"
+          }`}
+        >
+          {LOOP_SLIDES.map(({ fact, key }) => (
+            <div
+              key={key}
+              data-fact-card
+              className="w-[var(--slide-w)] shrink-0 pr-4"
+            >
+              <FactCardMosaic fact={fact} className="w-full" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Compact indicator dots */}
+      <div className="mt-1 flex items-center justify-center gap-1.5" role="tablist" aria-label="Pilih kartu keunggulan">
+        {factCards.map((fact, idx) => (
+          <button
+            key={`${fact.figure}-${idx}`}
+            type="button"
+            role="tab"
+            aria-selected={idx === activeDot}
+            aria-label={`Lihat keunggulan ${idx + 1}: ${fact.label}`}
+            onClick={() => jumpToCard(idx)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              idx === activeDot ? "w-6 bg-sky" : "w-1.5 bg-primary/20 hover:bg-sky/50"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
  * Section 2 — Keunggulan & Fakta: staggered 4-column × 2-row mosaic over an
  * airy sky-blue wash with a subtle organic horizon wave at the top edge.
  * Renders only the active responsive track (desktop mosaic OR mobile carousel)
@@ -91,20 +282,11 @@ function FactCardMosaic({
  */
 export default function FactsSection() {
   const { runAction } = useSiteUI();
-  const trackRef = useRef<HTMLDivElement>(null);
   const isDesktop = useSyncExternalStore(
     subscribeDesktop,
     getDesktopSnapshot,
     getDesktopServerSnapshot
   );
-
-  const scrollByCard = (direction: 1 | -1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const card = track.querySelector<HTMLElement>("[data-fact-card]");
-    const step = card ? card.offsetWidth + 16 : track.clientWidth * 0.8;
-    track.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
 
   return (
     <section
@@ -168,47 +350,7 @@ export default function FactsSection() {
             })}
           </div>
         ) : (
-          /* Mobile / Tablet — horizontal scroll-snap carousel with quick controls */
-          <div className="mt-10">
-            <div className="mb-4 flex items-center justify-between">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
-                Geser atau gunakan tombol
-              </p>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => scrollByCard(-1)}
-                  aria-label="Kartu keunggulan sebelumnya"
-                  className="flex h-10 w-10 items-center justify-center border border-primary/15 bg-white/80 text-primary transition-colors hover:border-sky hover:text-sky"
-                >
-                  <ChevronLeft strokeWidth={1.6} className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollByCard(1)}
-                  aria-label="Kartu keunggulan berikutnya"
-                  className="flex h-10 w-10 items-center justify-center border border-primary/15 bg-white/80 text-primary transition-colors hover:border-sky hover:text-sky"
-                >
-                  <ChevronRight strokeWidth={1.6} className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
-
-            <div
-              ref={trackRef}
-              className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4"
-            >
-              {factCards.map((fact) => (
-                <div
-                  key={`${fact.figure}-${fact.label}`}
-                  data-fact-card
-                  className="w-[82%] shrink-0 snap-center sm:w-[56%] md:w-[42%]"
-                >
-                  <FactCardMosaic fact={fact} className="w-full" />
-                </div>
-              ))}
-            </div>
-          </div>
+          <MobileFactsCarousel />
         )}
 
         <ScrollReveal className="mt-12 flex justify-center md:mt-14" delayMs={60}>
