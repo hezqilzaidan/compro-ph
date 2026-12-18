@@ -211,8 +211,8 @@ export const factCards: FactCard[] = [
     figure: "1:8",
     label: "Rasio Guru & Siswa",
     copy: "Setiap pendidik mendampingi maksimal 8 anak agar perhatian dan kasih sayang tersalurkan penuh.",
-    image: "/images/news-Family%20Gathering%20SPS%20Permata%20Hati.jpg",
-    imagePositionClass: "object-[center_35%]",
+    image: "/images/pembelajaran2.jpg",
+    imagePositionClass: "object-[center_45%]",
   },
   {
     figure: "Tahfidz",
@@ -238,9 +238,9 @@ export const factCards: FactCard[] = [
   {
     figure: "5 Hari",
     label: "Belajar Menyenangkan",
-    copy: "Rutinitas Senin–Jumat yang seimbang antara ibadah, outing edukasi, bermain, literasi, dan istirahat.",
-    image: "/images/news-pemadam.jpg",
-    imagePositionClass: "object-[center_35%]",
+    copy: "Rutinitas Senin–Jumat yang seimbang antara ibadah, sentra bermain, kreativitas, literasi, dan istirahat.",
+    image: "/images/pembelajaran.jpg",
+    imagePositionClass: "object-[center_42%]",
   },
   {
     figure: "Ramah Anak",
