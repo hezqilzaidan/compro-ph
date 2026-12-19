@@ -149,7 +149,7 @@ export default function Header() {
           visible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        {/* Subtle top dark gradient scrim — only while transparent over the hero */}
+        {/* Subtle top dark gradient scrim (only while transparent over the hero) */}
         <div
           className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/50 via-black/20 to-transparent transition-opacity duration-300 ${
             scrolled ? "opacity-0" : "opacity-100"
@@ -168,10 +168,10 @@ export default function Header() {
               scrolled ? "h-[68px] md:h-[72px]" : "h-[78px] md:h-[88px]"
             }`}
           >
-            {/* Left — borderless transparent logo with modern white stroke + hairline */}
+            {/* Left: borderless transparent logo with modern white stroke + hairline */}
             <Logo tone="light" compact={scrolled} />
 
-            {/* Center — fluid GooeyNav-inspired pill track (desktop xl+) */}
+            {/* Center: fluid GooeyNav-inspired pill track (desktop xl+) */}
             <nav className="hidden xl:block" aria-label="Navigasi seksi">
               <div
                 ref={navTrackRef}
@@ -224,7 +224,7 @@ export default function Header() {
               </div>
             </nav>
 
-            {/* Right — utility actions, crisp CTA & asymmetrical 3-bar menu trigger */}
+            {/* Right: utility actions, crisp CTA & asymmetrical 3-bar menu trigger */}
             <nav className="flex items-center gap-4 md:gap-5" aria-label="Navigasi utama">
               <div className="hidden items-center gap-5 lg:flex">
                 <button

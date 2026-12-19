@@ -22,7 +22,7 @@ function PillarCard({ pillar }: { pillar: LifePillar }) {
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
 
-      {/* Layer 1a: Resting sky-blue gradient — rich opaque blue at bottom fading smoothly upward */}
+      {/* Layer 1a: Resting sky-blue gradient, rich opaque blue at bottom fading smoothly upward */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(to_top,rgba(0,119,182,0.96)_0%,rgba(0,159,227,0.84)_28%,rgba(0,159,227,0.38)_52%,rgba(0,159,227,0)_76%)]"
@@ -36,7 +36,7 @@ function PillarCard({ pillar }: { pillar: LifePillar }) {
         }`}
       />
 
-      {/* Layer 2: Unclipped foreground content — 100% of every heading character always unobstructed */}
+      {/* Layer 2: Unclipped foreground content, 100% of every heading character always unobstructed */}
       <div className="relative z-20 flex h-full flex-col justify-end p-6 md:p-7">
         <h3 className="text-xl font-bold leading-snug text-white drop-shadow-[0_1px_2px_rgba(11,37,69,0.2)] md:text-[22px]">
           {pillar.title}
@@ -66,7 +66,7 @@ function PillarCard({ pillar }: { pillar: LifePillar }) {
 }
 
 /**
- * Section 4 — Tiga Pilar Kehidupan Sekolah: 3-column equal strip with
+ * Section 4: Tiga Pilar Kehidupan Sekolah, 3-column equal strip with
  * smooth bottom-to-top sky-blue gradient fade that deepens gently on hover/tap.
  */
 export default function PillarsSection() {
@@ -78,7 +78,7 @@ export default function PillarsSection() {
             Kehidupan Sekolah
           </p>
           <h2 className="mt-3 text-3xl font-bold leading-[1.15] text-primary md:text-[42px]">
-            Tiga Pilar Keseharian di TKIT Permata Hati
+            Tiga Pilar Keseharian di SPS Permata Hati
           </h2>
         </ScrollReveal>
 

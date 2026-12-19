@@ -58,7 +58,7 @@ const quicklinkStyles: Record<string, QuicklinkBadgeStyle> = {
 };
 
 /**
- * Full-screen navigation drawer — "Warm Editorial PAUD" refinement:
+ * Full-screen navigation drawer ("Warm Editorial PAUD" refinement):
  * - Soft white-to-ice-sky gradient canvas with restrained bottom-right cloud curve
  * - Left: quick search, logo-harmonized thin-icon quicklinks, and Mini PPDB Promo Card
  * - Right: 5 tactile primary accordions with hover highlight & rotating chevrons
@@ -185,7 +185,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
         {/* Drawer scrollable middle body */}
         <div className="relative z-10 flex-1 overflow-y-auto" data-lenis-prevent>
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-5 py-8 md:px-8 md:py-10 lg:grid-cols-12 lg:gap-14">
-            {/* Left column — search + icon quicklinks + Mini PPDB Promo Card */}
+            {/* Left column: search + icon quicklinks + Mini PPDB Promo Card */}
             <div className="lg:col-span-4">
               <div className="relative">
                 <Search
@@ -250,7 +250,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
                 <div className="overflow-hidden rounded-[10px] bg-white">
                   <SafeImage
                     src="/images/hero.jpg"
-                    alt="Siswa dan siswi TKIT Permata Hati berseragam khas sekolah"
+                    alt="Siswa dan siswi SPS Permata Hati berseragam khas sekolah"
                     className="h-[110px] w-full object-cover object-[center_20%]"
                   />
                 </div>
@@ -274,7 +274,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
               </div>
             </div>
 
-            {/* Right column — 5 large primary accordions with tactile hover feedback */}
+            {/* Right column: 5 large primary accordions with tactile hover feedback */}
             <div className="lg:col-span-8">
               <div className="border-y border-border/80">
                 {drawerMenus.map((menu, index) => {
@@ -319,9 +319,8 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
                                 <button
                                   type="button"
                                   onClick={() => handleAction(item.action)}
-                                  className="group flex items-center gap-3 px-2 py-2.5 text-[14.5px] text-body transition-colors hover:text-sky-deep"
+                                  className="block w-full border-l border-slate-200 py-2 pl-4 text-left text-[14.5px] text-body transition-colors hover:border-[#009FE3] hover:text-sky-deep"
                                 >
-                                  <span className="h-px w-5 bg-sky/40 transition-all duration-300 group-hover:w-8 group-hover:bg-sky" />
                                   {item.label}
                                 </button>
                               </li>

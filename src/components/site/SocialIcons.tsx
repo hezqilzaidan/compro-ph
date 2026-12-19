@@ -2,7 +2,7 @@ import type { SVGProps } from "react";
 
 /**
  * Bespoke minimal geometric social brand glyphs, drawn to match lucide's
- * thin-stroke language (strokeWidth 1.6, round caps) — brand icons were
+ * thin-stroke language (strokeWidth 1.6, round caps), as brand icons were
  * removed from newer lucide-react releases, so these keep the icon system
  * visually uniform.
  */

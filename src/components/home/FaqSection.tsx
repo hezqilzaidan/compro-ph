@@ -8,7 +8,7 @@ import ScrollReveal from "@/components/site/ScrollReveal";
 import { useSiteUI } from "@/components/site/ui-context";
 
 /**
- * Section 7 — Accordion FAQ Ringkas PPDB.
+ * Section 7: Accordion FAQ Ringkas PPDB.
  * BSJ asymmetric 2-column editorial split: left institutional heading + help card,
  * right 6-item crisp accordion with smooth pure-CSS height transitions.
  */
@@ -19,7 +19,7 @@ export default function FaqSection() {
   return (
     <section id="faq" className="bg-white py-16 md:py-20">
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-10 px-5 md:px-8 lg:grid-cols-12 lg:gap-12">
-        {/* Left column — Header + Institutional Help Card */}
+        {/* Left column: Header + Institutional Help Card */}
         <ScrollReveal className="lg:col-span-5">
           <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-sky-deep md:text-[14px]">
             Tanya Jawab PPDB
@@ -38,7 +38,7 @@ export default function FaqSection() {
               Masih ada pertanyaan seputar PPDB?
             </h3>
             <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/80">
-              Tim admin {schoolInfo.nameShort} siap membantu Anda melalui WhatsApp atau jadwal
+              Tim admin {schoolInfo.name} siap membantu Anda melalui WhatsApp atau jadwal
               kunjungan langsung ke sekolah.
             </p>
 
@@ -68,7 +68,7 @@ export default function FaqSection() {
           </div>
         </ScrollReveal>
 
-        {/* Right column — 6-item crisp Accordion */}
+        {/* Right column: 6-item crisp Accordion */}
         <ScrollReveal delayMs={60} className="lg:col-span-7">
           <div className="space-y-3">
             {faqItems.map((item, idx) => {

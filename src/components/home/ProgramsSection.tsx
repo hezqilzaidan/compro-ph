@@ -26,7 +26,7 @@ function ProgramCard({ program, className = "" }: { program: Program; className?
         }`}
       />
 
-      {/* Expanding #0B2545/95 panel — covers the card cleanly on hover/tap */}
+      {/* Expanding #0B2545/95 panel: covers the card cleanly on hover/tap */}
       <div
         className={`absolute inset-0 flex flex-col justify-end bg-primary/95 p-7 transition-all duration-500 ease-out ${
           expanded ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
@@ -46,7 +46,7 @@ function ProgramCard({ program, className = "" }: { program: Program; className?
         </span>
       </div>
 
-      {/* Resting label tab — inset bottom-left, asymmetric rounded top-right */}
+      {/* Resting label tab: inset bottom-left, asymmetric rounded top-right */}
       <div
         className={`absolute bottom-0 left-0 rounded-tr-[18px] bg-primary px-6 py-4 transition-all duration-500 ease-out ${
           expanded ? "translate-y-6 opacity-0" : "translate-y-0 opacity-100"
@@ -64,7 +64,7 @@ function ProgramCard({ program, className = "" }: { program: Program; className?
 }
 
 /**
- * Section 1 — Program & Jenjang Pendidikan: asymmetric 2x2 bento grid
+ * Section 1: Program & Jenjang Pendidikan, asymmetric 2x2 bento grid
  * (50/50 then 66.6/33.3) over a batik watermark on crisp white.
  */
 export default function ProgramsSection() {
@@ -83,7 +83,7 @@ export default function ProgramsSection() {
             Dirancang untuk Menumbuhkan Potensi Terbaik Buah Hati
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-body md:text-base">
-            Empat program berjenjang yang menyambut setiap fase tumbuh kembang anak — dari
+            Empat program berjenjang yang menyambut setiap fase tumbuh kembang anak, mulai dari
             bermain, membentuk karakter, hingga siap melangkah ke sekolah dasar.
           </p>
         </ScrollReveal>

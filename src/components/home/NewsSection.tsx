@@ -28,10 +28,10 @@ import ScrollReveal from "@/components/site/ScrollReveal";
 import { useSiteUI } from "@/components/site/ui-context";
 
 /**
- * Section 5 — Berita, Agenda & Terhubung: BSJ 70/30 asymmetric dual-panel.
- * Left: news surface (#EFF8FD) — featured story + 2 secondary cards,
+ * Section 5: Berita, Agenda & Terhubung (BSJ 70/30 asymmetric dual-panel).
+ * Left: news surface (#EFF8FD), featured story + secondary cards,
  * every card opens the Article detail modal (no dead links).
- * Right: sky-blue connect panel — activity post carousel + social buttons.
+ * Right: sky-blue connect panel with activity post carousel & quick info.
  */
 export default function NewsSection() {
   const { openArticle, openPpdb } = useSiteUI();
@@ -49,7 +49,7 @@ export default function NewsSection() {
       id="berita"
       className="mx-auto flex max-w-[1440px] flex-col lg:flex-row"
     >
-      {/* ---------------- Left panel — Berita & Kegiatan ---------------- */}
+      {/* ---------------- Left panel: Berita & Kegiatan ---------------- */}
       <div className="flex-1 bg-sky-tint px-6 py-16 md:px-12 lg:rounded-tr-[15px] lg:py-16 lg:pl-20 lg:pr-12">
         <ScrollReveal>
           <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-sky md:text-[14px]">
@@ -60,7 +60,7 @@ export default function NewsSection() {
           </h2>
         </ScrollReveal>
 
-        {/* Featured story — horizontal split on md+ */}
+        {/* Featured story: horizontal split on md+ */}
         <ScrollReveal delayMs={70}>
           <button
             type="button"
@@ -145,7 +145,7 @@ export default function NewsSection() {
         </ScrollReveal>
       </div>
 
-      {/* ---------------- Right panel — Terhubung Bersama Kami ---------------- */}
+      {/* ---------------- Right panel: Terhubung Bersama Kami ---------------- */}
       <div className="relative w-full shrink-0 bg-sky px-6 py-16 text-white md:px-8 lg:w-[410px]">
         <div className="flex flex-col gap-6 lg:sticky lg:top-24">
           {/* Header */}
@@ -161,7 +161,7 @@ export default function NewsSection() {
             </p>
           </ScrollReveal>
 
-          {/* Card 1 — Galeri Aktivitas Carousel */}
+          {/* Card 1: Galeri Aktivitas Carousel */}
           <ScrollReveal delayMs={60}>
             <div className="overflow-hidden rounded-2xl border border-white/60 bg-white shadow-[0_18px_46px_rgba(8,27,51,0.2)]">
               <div className="p-3 pb-0">
@@ -226,7 +226,7 @@ export default function NewsSection() {
             </div>
           </ScrollReveal>
 
-          {/* Card 2 — Info Gelombang PPDB 2026/2027 */}
+          {/* Card 2: Info Gelombang PPDB 2026/2027 */}
           <ScrollReveal delayMs={80}>
             <div className="rounded-2xl border border-white/60 bg-white p-6 text-primary shadow-[0_18px_46px_rgba(8,27,51,0.18)]">
               <div className="flex items-center justify-between gap-2">
@@ -287,7 +287,7 @@ export default function NewsSection() {
             </div>
           </ScrollReveal>
 
-          {/* Card 3 — Rutinitas Harian Siswa */}
+          {/* Card 3: Rutinitas Harian Siswa */}
           <ScrollReveal delayMs={100}>
             <div className="rounded-2xl border border-white/25 bg-white/12 p-6 backdrop-blur-md">
               <div className="flex items-center justify-between">
@@ -318,7 +318,7 @@ export default function NewsSection() {
             </div>
           </ScrollReveal>
 
-          {/* Card 4 — Kunjungan & Lokasi Singkat */}
+          {/* Card 4: Kunjungan & Lokasi Singkat */}
           <ScrollReveal delayMs={120}>
             <div className="rounded-2xl border border-white/25 bg-primary/18 p-6 backdrop-blur-sm">
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/85">

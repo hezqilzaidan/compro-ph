@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   TKIT PERMATA HATI — BRAND COLOR SYSTEM
+   SPS PERMATA HATI: BRAND COLOR SYSTEM
    Derived from the logo (#141923 Obsidian, #009FE3 Sky Cerulean,
    #D91E2A Crimson Red, #FFFFFF Pure White) and refined for
    institutional trust + WCAG AA readability.
@@ -136,7 +136,7 @@ body {
 }
 
 /* ============================================================
-   MOTION ACCESSIBILITY — always honor reduced motion
+   MOTION ACCESSIBILITY: always honor reduced motion
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   html {

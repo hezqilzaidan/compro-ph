@@ -10,7 +10,7 @@ import { useSiteUI } from "@/components/site/ui-context";
 const AUTO_ADVANCE_MS = 6500;
 
 /**
- * Section 0 — Full-bleed hero: 4-slide auto-advancing editorial carousel
+ * Section 0: Full-bleed hero, 4-slide auto-advancing editorial carousel
  * (pauses on hover, keyboard arrows & swipe supported) with the signature
  * BSJ geometric trapezoid overlay bottom-left that smoothly re-colors with
  * the active slide.
@@ -38,7 +38,7 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, [paused, hasOpenOverlay, next]);
 
-  /* Keyboard arrow support — disabled while a drawer or modal is open */
+  /* Keyboard arrow support (disabled while a drawer or modal is open) */
   useEffect(() => {
     if (hasOpenOverlay) return;
     const onKey = (e: KeyboardEvent) => {
@@ -66,7 +66,7 @@ export default function Hero() {
       id="beranda"
       data-nav-surface="dark"
       aria-roledescription="carousel"
-      aria-label="Sorotan TKIT Permata Hati"
+      aria-label="Sorotan SPS Permata Hati"
       className="relative h-[92vh] max-h-[920px] min-h-[640px] overflow-hidden bg-primary"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -80,7 +80,7 @@ export default function Hero() {
         touchStartX.current = null;
       }}
     >
-      {/* Slide stack — mobile uses top visible window so children stay above the bottom card */}
+      {/* Slide stack: mobile uses top visible window so children stay above the bottom card */}
       {heroSlides.map((slide, i) => (
         <div
           key={slide.id}
@@ -101,7 +101,7 @@ export default function Hero() {
       {/* Top dark gradient scrim (header legibility) */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/45 to-transparent" />
 
-      {/* Signature trapezoid overlay — full-width block on mobile, safe diagonal clearance on sm+ */}
+      {/* Signature trapezoid overlay: full-width block on mobile, safe diagonal clearance on sm+ */}
       <div
         className="absolute bottom-0 left-0 z-10 w-full transition-colors duration-700 ease-out sm:w-[600px] sm:max-w-[92vw] sm:[clip-path:polygon(0_0,76%_0,98%_100%,0_100%)] lg:w-[640px]"
         style={{ backgroundColor: active.color }}
@@ -109,7 +109,7 @@ export default function Hero() {
         <div className="min-h-[320px] px-7 pb-24 pt-9 sm:pb-14 sm:pl-12 sm:pr-40 sm:pt-12 lg:pr-44">
           <div className="max-w-[390px]">
             <p className="text-[12.5px] font-bold uppercase tracking-[0.2em] text-white/75 md:text-[13px]">
-              TKIT Permata Hati — PAUD Islam Terpadu
+              SPS Permata Hati | PAUD Islam Terpadu
             </p>
             <h1 className="mt-3 text-[28px] font-bold leading-[1.16] text-white sm:text-3xl md:text-[40px]">
               {active.title}
@@ -120,7 +120,7 @@ export default function Hero() {
             <AngledButton
               className="mt-7 sm:mt-8"
               onClick={() => runAction(active.ctaAction)}
-              aria-label={`${active.cta} — geser ke bagian terkait`}
+              aria-label={`${active.cta}: geser ke bagian terkait`}
             >
               {active.cta}
             </AngledButton>
@@ -128,7 +128,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Slide controls — high-contrast frosted buttons bottom-right */}
+      {/* Slide controls: high-contrast frosted buttons bottom-right */}
       <div className="absolute bottom-5 right-4 z-10 flex items-center gap-3.5 sm:bottom-8 md:right-10">
         <button
           type="button"

@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  TKIT PERMATA HATI — CENTRALIZED MEDIA ASSET MANIFEST
+ *  SPS PERMATA HATI: CENTRALIZED MEDIA ASSET MANIFEST
  * ============================================================
  *  Single source of truth for every image slot on the website.
  *  All assets live in `/public/images/`.
@@ -55,7 +55,7 @@ export type MediaAssetKey = keyof typeof mediaAssets;
 
 /**
  * Branded inline-SVG placeholder used by `SafeImage` when an asset 404s.
- * Deep-navy canvas, subtle sky 8-point star lattice, school wordmark —
+ * Deep-navy canvas, subtle sky 8-point star lattice, school wordmark,
  * so even a missing file reads as intentional.
  */
 export const FALLBACK_IMAGE =
@@ -67,6 +67,6 @@ export const FALLBACK_IMAGE =
         <path d="M400 90 L424 266 L600 300 L424 334 L400 510 L376 334 L200 300 L376 266 Z"/>
         <circle cx="400" cy="300" r="40"/>
       </g>
-      <text x="400" y="565" font-family="Arial, sans-serif" font-size="26" fill="#FFFFFF" fill-opacity="0.9" text-anchor="middle" letter-spacing="6">TKIT PERMATA HATI</text>
+      <text x="400" y="565" font-family="Arial, sans-serif" font-size="26" fill="#FFFFFF" fill-opacity="0.9" text-anchor="middle" letter-spacing="6">SPS PERMATA HATI</text>
     </svg>`
   );

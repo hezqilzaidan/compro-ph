@@ -40,7 +40,7 @@ export default function Logo({
         else scrollToSection("beranda");
       }}
       className={`group/logo flex items-center ${stacked ? "flex-col gap-3" : "gap-3"} ${className}`}
-      aria-label={`${schoolInfo.name} — kembali ke beranda`}
+      aria-label={`${schoolInfo.name}: kembali ke beranda`}
     >
       <SafeImage
         src={logoSrc}

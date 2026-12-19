@@ -53,7 +53,7 @@ function validate(
 }
 
 /**
- * PPDB / School Visit inquiry modal — the #1 conversion flow of the site.
+ * PPDB / School Visit inquiry modal (primary conversion flow of the site).
  * Validates cleanly, then opens a pre-formatted WhatsApp message to the
  * school number (from schoolData.ts) and shows a polite confirmation state.
  */
@@ -87,7 +87,7 @@ function PPDBPanel({ purpose, onClose }: { purpose: PPDBPurpose; onClose: () => 
     const goalLabel =
       goal === "kunjungan" ? "menjadwalkan kunjungan sekolah" : "mendapatkan informasi PPDB";
     const message =
-      `Assalamu'alaikum, saya ingin ${goalLabel} di ${schoolInfo.name}.\n\n` +
+      `Halo Admin ${schoolInfo.name}, saya ingin ${goalLabel}.\n\n` +
       `• Nama Orang Tua: ${parentName.trim()}\n` +
       `• Nama Anak: ${childName.trim()} (Usia: ${childAge.trim()} tahun)\n` +
       `• Pilihan Program: ${program}\n` +
@@ -147,7 +147,7 @@ function PPDBPanel({ purpose, onClose }: { purpose: PPDBPurpose; onClose: () => 
             </h4>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-body">
               Pesan WhatsApp Anda telah disiapkan. Jika aplikasi WhatsApp tidak terbuka
-              otomatis, klik tombol di bawah untuk mengirim ulang — tim kami akan merespons
+              otomatis, klik tombol di bawah untuk mengirim ulang. Tim kami akan merespons
               pada jam operasional sekolah.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

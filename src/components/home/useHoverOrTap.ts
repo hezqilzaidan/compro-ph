@@ -19,7 +19,7 @@ function getServerHoverSnapshot() {
 }
 
 /**
- * Hover expansion on pointer devices; tap-to-toggle on touch devices —
+ * Hover expansion on pointer devices; tap-to-toggle on touch devices,
  * so BSJ-style reveal cards stay fully usable on mobile without SSR hydration mismatches.
  */
 export function useHoverOrTap() {

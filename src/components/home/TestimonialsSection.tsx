@@ -3,9 +3,9 @@ import CategoryPill from "@/components/site/CategoryPill";
 import ScrollReveal from "@/components/site/ScrollReveal";
 
 /**
- * Section 5 — Kata Orang Tua (Parent Testimonials).
+ * Section 5: Kata Orang Tua (Parent Testimonials).
  * 3 compact editorial cards with crisp geometric quote marks, monogram avatars,
- * and BSJ-style angled program badges — zero fake stock faces or emoji stars.
+ * and BSJ-style angled program badges, zero fake stock faces or emoji stars.
  */
 export default function TestimonialsSection() {
   return (

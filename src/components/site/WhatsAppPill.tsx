@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { waAskLink } from "@/data/schoolData";
 
 /**
- * Floating WhatsApp chat pill — bottom-right, respecting mobile safe areas.
+ * Floating WhatsApp chat pill (bottom-right, respecting mobile safe areas).
  * Directs straight to the school's WhatsApp number from schoolData.ts.
  */
 export default function WhatsAppPill() {

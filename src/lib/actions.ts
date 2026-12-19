@@ -4,7 +4,7 @@ import type { PPDBPurpose } from "@/components/site/PPDBModal";
 /**
  * Central action router used by the header, drawer, hero CTAs, and footer:
  * maps human-readable action keys to scroll targets, PPDB modal purposes,
- * or external WhatsApp links — so no interactive element ever dead-ends.
+ * or external WhatsApp links, so no interactive element ever dead-ends.
  */
 
 export function scrollToSection(id: string) {

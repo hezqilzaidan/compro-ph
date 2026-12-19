@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  TKIT PERMATA HATI — CENTRALIZED SCHOOL DATA
+ *  SPS PERMATA HATI: CENTRALIZED SCHOOL DATA
  * ============================================================
  *  Single source of truth for all editable school copy.
  *  The school owner only needs to edit THIS file to update:
@@ -8,7 +8,7 @@
  *  social posts, menus, and trust emblems.
  *
  *  NOTE ON WHATSAPP: `whatsapp` must be digits only in
- *  international format (62...) — e.g. 62818774777.
+ *  international format (62...), e.g. 62818774777.
  * ============================================================
  */
 
@@ -46,19 +46,19 @@ export interface SchoolInfo {
 }
 
 export const schoolInfo: SchoolInfo = {
-  name: "TKIT Permata Hati",
-  nameShort: "SPS Permata Hati",
+  name: "SPS Permata Hati",
+  nameShort: "PAUD Islam Terpadu",
   tagline: "PAUD Islam Terpadu",
   whatsapp: "62818774777",
   whatsappDisplay: "0818-77-4777",
   // TODO: ganti dengan alamat email resmi sekolah
-  email: "info@tkitpermatahati.sch.id",
+  email: "info@spspermatahati.sch.id",
   address: "Jl. Setia I RT. 005 RW. 012, Kel. Jatiwaringin, Kec. Pondokgede, Kota Bekasi, Jawa Barat 17411",
   addressLink: "https://maps.app.goo.gl/RVSVRr9e7n1a93Rn9",
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=Jl.+Setia+I+RT+005+RW+012+Jatiwaringin+Pondokgede+Bekasi&t=&z=16&ie=UTF8&iwloc=&output=embed",
-  hours: "Senin – Jumat, 07.30 – 13.00 WIB",
-  // TODO: Tempel URL resmi Instagram / Facebook / YouTube saat sudah siap (contoh: "https://instagram.com/tkitpermatahati").
+  hours: "Senin - Jumat, 07.30 - 13.00 WIB",
+  // TODO: Tempel URL resmi Instagram / Facebook / YouTube saat sudah siap (contoh: "https://instagram.com/spspermatahati").
   // Biarkan null agar tautan mati tidak muncul di halaman; tombol akan otomatis tampil begitu URL diisi.
   instagram: null,
   instagramHandle: null,
@@ -72,11 +72,11 @@ export function waLink(message: string): string {
 }
 
 export const waAskLink = waLink(
-  `Assalamu'alaikum, saya ingin bertanya tentang pendaftaran di ${schoolInfo.name}.`
+  `Halo Admin ${schoolInfo.name}, saya ingin bertanya tentang pendaftaran peserta didik baru.`
 );
 
 /* ------------------------------------------------------------
-   HERO — 4 SLIDE CAROUSEL (Section 0)
+   HERO: 4 SLIDE CAROUSEL (Section 0)
 ------------------------------------------------------------ */
 export interface HeroSlide {
   id: string;
@@ -84,7 +84,7 @@ export interface HeroSlide {
   alt: string;
   /** Responsive object-position classes keeping children & teachers framed on mobile and desktop */
   imagePositionClass: string;
-  /** Trapezoid overlay color — transitions with the active slide */
+  /** Trapezoid overlay color (transitions with the active slide) */
   color: string;
   title: string;
   subtitle: string;
@@ -97,7 +97,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "slide-navy",
     image: "/images/hero.jpg",
-    alt: "Siswa dan siswi TKIT Permata Hati berseragam khas sekolah di ruang kelas",
+    alt: "Siswa dan siswi SPS Permata Hati berseragam khas sekolah di ruang kelas",
     imagePositionClass: "object-[50%_20%] sm:object-[62%_25%]",
     color: "#0B2545",
     title: "Menumbuhkan Generasi Islami, Cerdas & Bahagia",
@@ -109,7 +109,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "slide-sky",
     image: "/images/pembelajaran2.jpg",
-    alt: "Siswa TKIT Permata Hati bermain balok kayu didampingi guru",
+    alt: "Siswa SPS Permata Hati bermain balok kayu didampingi guru",
     imagePositionClass: "object-[58%_72%] sm:object-[62%_56%]",
     color: "#0077B6",
     title: "Belajar Bermakna Melalui Bermain",
@@ -121,7 +121,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "slide-crimson",
     image: "/images/mengaji.jpg",
-    alt: "Siswa TKIT Permata Hati belajar mengaji Iqro dan mengenal huruf hijaiyah di kelas",
+    alt: "Siswa SPS Permata Hati belajar mengaji Iqro dan mengenal huruf hijaiyah di kelas",
     imagePositionClass: "object-[52%_52%] sm:object-[66%_48%]",
     color: "#D91E2A",
     title: "Mengasah Kreativitas & Motorik Sejak Dini",
@@ -133,7 +133,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "slide-emerald",
     image: "/images/upacaraa.jpg",
-    alt: "Upacara bendera siswa dan guru di halaman TKIT Permata Hati",
+    alt: "Upacara bendera siswa dan guru di halaman SPS Permata Hati",
     imagePositionClass: "object-[58%_48%] sm:object-[65%_45%]",
     color: "#157A4B",
     title: "Lingkungan Sekolah Aman & Ramah Anak",
@@ -145,7 +145,7 @@ export const heroSlides: HeroSlide[] = [
 ];
 
 /* ------------------------------------------------------------
-   SECTION 1 — PROGRAM & JENJANG PENDIDIKAN (Bento 2x2)
+   SECTION 1: PROGRAM & JENJANG PENDIDIKAN (Bento 2x2)
 ------------------------------------------------------------ */
 export interface Program {
   id: string;
@@ -168,7 +168,7 @@ export const programs: Program[] = [
   },
   {
     id: "tk-a",
-    title: "TK A — Fondasi Karakter",
+    title: "TK A: Fondasi Karakter",
     badge: "Usia 4 – 5 Tahun",
     image: "/images/hero.jpg",
     imagePositionClass: "object-[center_18%]",
@@ -177,7 +177,7 @@ export const programs: Program[] = [
   },
   {
     id: "tk-b",
-    title: "TK B — Kesiapan SD & Tahfidz",
+    title: "TK B: Kesiapan SD & Tahfidz",
     badge: "Usia 5 – 6 Tahun",
     image: "/images/pembelajaran2.jpg",
     description:
@@ -195,7 +195,7 @@ export const programs: Program[] = [
 ];
 
 /* ------------------------------------------------------------
-   SECTION 2 — KEUNGGULAN & FAKTA (Staggered Mosaic 4x2)
+   SECTION 2: KEUNGGULAN & FAKTA (Staggered Mosaic 4x2)
 ------------------------------------------------------------ */
 export interface FactCard {
   figure: string;
@@ -266,7 +266,7 @@ export const factCards: FactCard[] = [
 ];
 
 /* ------------------------------------------------------------
-   SECTION 3 — KURIKULUM & MARQUEE PILLARS
+   SECTION 3: KURIKULUM & MARQUEE PILLARS
 ------------------------------------------------------------ */
 export interface Pillar {
   label: string;
@@ -328,14 +328,14 @@ export const partnerLogos: PartnerLogo[] = [
 export const curriculumIntro = {
   heading: "Siap Melangkah ke Sekolah Dasar dengan Percaya Diri",
   paragraphs: [
-    "Di TKIT Permata Hati, persiapan masuk SD tidak hanya soal membaca dan berhitung. Kami menyeimbangkan pembentukan adab dan akhlak, kesiapan literasi-numerasi yang menyenangkan, serta kepercayaan diri sosial-emosional anak.",
+    "Di SPS Permata Hati, persiapan masuk SD tidak hanya soal membaca dan berhitung. Kami menyeimbangkan pembentukan adab dan akhlak, kesiapan literasi-numerasi yang menyenangkan, serta kepercayaan diri sosial-emosional anak.",
     "Melalui pendekatan sentra dan pembiasaan harian, setiap anak tumbuh dengan kebiasaan ibadah yang tertanam, rasa ingin tahu yang terpelihara, dan keberanian untuk bertanya, mencoba, dan bekerja sama bersama teman.",
   ],
   linkLabel: "Jelajahi Kurikulum Kami",
 };
 
 /* ------------------------------------------------------------
-   SECTION 4 — TIGA PILAR KEHIDUPAN SEKOLAH
+   SECTION 4: TIGA PILAR KEHIDUPAN SEKOLAH
 ------------------------------------------------------------ */
 export interface LifePillar {
   id: string;
@@ -369,7 +369,7 @@ export const lifePillars: LifePillar[] = [
 ];
 
 /* ------------------------------------------------------------
-   SECTION 5 — BERITA, AGENDA & TERHUBUNG
+   SECTION 5: BERITA, AGENDA & TERHUBUNG
 ------------------------------------------------------------ */
 export type NewsCategory = "PPDB" | "Kegiatan" | "Kreativitas" | "Islami";
 
@@ -408,7 +408,7 @@ export const newsItems: NewsItem[] = [
     modalImageFit: "contain",
     downloadLabel: "Simpan / Unduh Flyer",
     paragraphs: [
-      "TKIT Permata Hati resmi membuka pendaftaran peserta didik baru (PPDB) untuk tahun ajaran 2026/2027. Gelombang pertama berlangsung November – Desember 2026 dengan potongan Rp 150.000 serta Free SPP Juli 2027, dan gelombang kedua berlangsung Januari – Maret 2027 dengan potongan Rp 150.000.",
+      "SPS Permata Hati resmi membuka pendaftaran peserta didik baru (PPDB) untuk tahun ajaran 2026/2027. Gelombang pertama berlangsung November – Desember 2026 dengan potongan Rp 150.000 serta Free SPP Juli 2027, dan gelombang kedua berlangsung Januari – Maret 2027 dengan potongan Rp 150.000.",
       "Orang tua dapat mendaftar langsung melalui tombol Daftar PPDB di website ini atau menghubungi nomor WhatsApp resmi sekolah (0818-77-4777). Tim kami akan membantu proses pendaftaran, jadwal observasi, hingga konfirmasi penerimaan.",
       "Kami menyarankan pendaftaran lebih awal karena kuota setiap rombongan belajar sengaja dijaga kecil agar setiap anak mendapat pendampingan maksimal dari guru.",
     ],
@@ -437,7 +437,7 @@ export const newsItems: NewsItem[] = [
       "Siswa belajar langsung mengenal profesi petugas pemadam kebakaran, armada mobil pemadam, serta edukasi keselamatan sejak usia dini.",
     image: "/images/news-pemadam.jpg",
     paragraphs: [
-      "Dengan penuh antusias, siswa TKIT & SPS Permata Hati mengikuti kegiatan outing edukasi ke markas Pemadam Kebakaran. Anak-anak diperkenalkan secara langsung pada tugas mulia petugas pemadam dan berbagai perlengkapan penyelamatan.",
+      "Dengan penuh antusias, siswa SPS Permata Hati mengikuti kegiatan outing edukasi ke markas Pemadam Kebakaran. Anak-anak diperkenalkan secara langsung pada tugas mulia petugas pemadam dan berbagai perlengkapan penyelamatan.",
       "Melalui kunjungan lapangan ini, siswa belajar tentang keselamatan diri, keberanian, serta cara bersikap tenang saat menghadapi keadaan darurat dengan cara yang menyenangkan dan ramah anak.",
     ],
   },
@@ -479,7 +479,7 @@ export const newsItems: NewsItem[] = [
       "Siswa menjajal wahana flying fox di halaman sekolah dengan pengaman lengkap dan pendampingan instruktur untuk menumbuhkan rasa percaya diri.",
     image: "/images/eskul/eskul-flyingfox.jpg",
     paragraphs: [
-      "Keceriaan dan tawa terdengar di halaman sekolah saat siswa TKIT & SPS Permata Hati mengikuti kegiatan Flying Fox yang dirancang khusus ramah anak dengan peralatan pengaman berstandar dan pengawasan langsung instruktur.",
+      "Keceriaan dan tawa terdengar di halaman sekolah saat siswa SPS Permata Hati mengikuti kegiatan Flying Fox yang dirancang khusus ramah anak dengan peralatan pengaman berstandar dan pengawasan langsung instruktur.",
       "Melalui aktivitas luar ruang yang seru ini, anak-anak belajar menaklukkan rasa takut, mengasah keseimbangan serta koordinasi motorik kasar, dan tumbuh semakin percaya diri menghadapi tantangan baru.",
     ],
   },
@@ -493,7 +493,7 @@ export const newsItems: NewsItem[] = [
       "Bersama ibu guru di halaman sekolah, siswa menanam bibit sayuran di pot dan belajar merawat ciptaan Allah dengan penuh tanggung jawab.",
     image: "/images/bercocoktanam.jpg",
     paragraphs: [
-      "Dengan sekop kecil dan penyiram tanaman, anak-anak TKIT & SPS Permata Hati mempraktikkan langsung cara menanam bibit sayuran ke dalam pot bersama guru pendamping di halaman sekolah yang asri.",
+      "Dengan sekop kecil dan penyiram tanaman, anak-anak SPS Permata Hati mempraktikkan langsung cara menanam bibit sayuran ke dalam pot bersama guru pendamping di halaman sekolah yang asri.",
       "Kegiatan bercocok tanam ini mengenalkan sains alam sederhana, melatih kesabaran dan motorik halus, sekaligus menumbuhkan rasa syukur serta kepedulian terhadap lingkungan sejak usia dini.",
     ],
   },
@@ -521,7 +521,7 @@ export const newsItems: NewsItem[] = [
       "Program ekstrakurikuler unggulan berkuda dan latihan panahan membantu mengasah motorik, keseimbangan, dan kepercayaan diri anak.",
     image: "/images/eskul/eskul-berkuda.jpg",
     paragraphs: [
-      "TKIT Permata Hati menghadirkan kegiatan ekstrakurikuler berkuda dan latihan panahan yang didampingi langsung oleh pelatih berpengalaman dan guru kelas.",
+      "SPS Permata Hati menghadirkan kegiatan ekstrakurikuler berkuda dan latihan panahan yang didampingi langsung oleh pelatih berpengalaman dan guru kelas.",
       "Melalui aktivitas fisik yang terarah dan ramah anak ini, siswa belajar menjaga keseimbangan, melatih konsentrasi membidik sasaran, serta menumbuhkan keberanian dan sportivitas sejak usia dini.",
     ],
   },
@@ -573,7 +573,7 @@ export interface SocialPost {
 export const socialPosts: SocialPost[] = [
   {
     image: "/images/eskul/eskul-berkuda.jpg",
-    caption: "Ekstrakurikuler berkuda di halaman sekolah — melatih keberanian dan keseimbangan sejak dini!",
+    caption: "Ekstrakurikuler berkuda di halaman sekolah: melatih keberanian dan keseimbangan sejak dini!",
     date: "10 Desember 2026",
   },
   {
@@ -588,7 +588,7 @@ export const socialPosts: SocialPost[] = [
   },
   {
     image: "/images/eskul/eskul-camping.jpg",
-    caption: "Camping ceria bersama guru dan teman-teman — menumbuhkan kemandirian dan kerja sama tim.",
+    caption: "Camping ceria bersama guru dan teman-teman untuk menumbuhkan kemandirian dan kerja sama tim.",
     date: "26 November 2026",
   },
   {
@@ -603,7 +603,7 @@ export const socialPosts: SocialPost[] = [
   },
   {
     image: "/images/news-pemadam.jpg",
-    caption: "Outing edukasi ke Pemadam Kebakaran — mengenal profesi penyelamat dan keselamatan diri.",
+    caption: "Outing edukasi ke Pemadam Kebakaran: mengenal profesi penyelamat dan keselamatan diri.",
     date: "14 November 2026",
   },
   {
@@ -624,7 +624,7 @@ export const socialPosts: SocialPost[] = [
 ];
 
 /* ------------------------------------------------------------
-   KATA ORANG TUA — TESTIMONI WALI MURID (Section 5)
+   KATA ORANG TUA: TESTIMONI WALI MURID (Section 5)
 ------------------------------------------------------------ */
 export interface Testimonial {
   id: string;
@@ -671,7 +671,7 @@ export const testimonials: Testimonial[] = [
 ];
 
 /* ------------------------------------------------------------
-   FAQ PPDB — 6 PERTANYAAN WAJIB ORANG TUA (Section 7)
+   FAQ PPDB: 6 PERTANYAAN WAJIB ORANG TUA (Section 7)
 ------------------------------------------------------------ */
 export interface FaqItem {
   id: string;
@@ -720,7 +720,7 @@ export const faqItems: FaqItem[] = [
 ];
 
 /* ------------------------------------------------------------
-   NAVIGATION DRAWER — ACCORDIONS & QUICKLINKS
+   NAVIGATION DRAWER: ACCORDIONS & QUICKLINKS
 ------------------------------------------------------------ */
 export interface DrawerMenu {
   heading: string;
@@ -750,8 +750,8 @@ export const drawerMenus: DrawerMenu[] = [
     heading: "Program Belajar",
     items: [
       { label: "Kelompok Bermain", action: "program" },
-      { label: "TK A — Fondasi Karakter", action: "program" },
-      { label: "TK B — Kesiapan SD & Tahfidz", action: "program" },
+      { label: "TK A: Fondasi Karakter", action: "program" },
+      { label: "TK B: Kesiapan SD & Tahfidz", action: "program" },
       { label: "Ekstrakurikuler", action: "program" },
     ],
   },
@@ -788,7 +788,7 @@ export const quicklinks: Quicklink[] = [
 ];
 
 /* ------------------------------------------------------------
-   FOOTER — LINKS & TRUST EMBLEMS
+   FOOTER: LINKS & TRUST EMBLEMS
 ------------------------------------------------------------ */
 export const footerLinks = [
   { label: "Informasi PPDB", action: "ppdb-info" },

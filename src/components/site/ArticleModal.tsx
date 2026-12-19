@@ -15,7 +15,7 @@ interface ArticleModalProps {
 }
 
 /**
- * Article detail modal — every news card opens here, so nothing ever
+ * Article detail modal: every news card opens here, so nothing ever
  * leads to a dead link.
  */
 export default function ArticleModal({ articleId, onClose, onCta }: ArticleModalProps) {
@@ -101,12 +101,12 @@ export default function ArticleModal({ articleId, onClose, onCta }: ArticleModal
           <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-7">
             <div className="flex flex-wrap items-center gap-3">
               <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
-                TKIT Permata Hati
+                SPS Permata Hati
               </p>
               {article.downloadLabel && (
                 <a
                   href={displayImage}
-                  download="Flyer-PPDB-TKIT-Permata-Hati.png"
+                  download="Flyer-PPDB-SPS-Permata-Hati.png"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-[12px] font-bold text-primary transition-colors hover:border-sky hover:bg-sky-tint hover:text-sky-deep"
                 >
                   <Download strokeWidth={1.7} className="h-3.5 w-3.5 text-sky-deep" />

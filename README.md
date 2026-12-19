@@ -1,6 +1,6 @@
-# Website Profil Resmi — TKIT Permata Hati (SPS Permata Hati)
+# Website Profil Resmi | SPS Permata Hati
 
-Website profil institusi resmi **TKIT Permata Hati** (Taman Kanak-Kanak Islam Terpadu / SPS Permata Hati) dalam **Bahasa Indonesia**. Dibangun dengan Next.js App Router, React 19, TypeScript, dan Tailwind CSS v4 dengan sistem warna yang diturunkan langsung dari logo sekolah.
+Website profil institusi resmi **SPS Permata Hati** (Satuan PAUD Sejenis Permata Hati) dalam **Bahasa Indonesia**. Dibangun dengan Next.js App Router, React 19, TypeScript, dan Tailwind CSS v4 dengan sistem warna yang diturunkan langsung dari logo sekolah.
 
 ## Teknologi yang Digunakan
 
@@ -34,7 +34,7 @@ npm run start
 
 ## Edit Info Sekolah di Sini
 
-Semua konten yang dapat diubah oleh pengelola sekolah dipusatkan di **dua file** di folder `src/data/` — tidak perlu mengubah komponen UI saat memperbarui informasi.
+Semua konten yang dapat diubah oleh pengelola sekolah dipusatkan di **dua file** di folder `src/data/`, tanpa perlu mengubah komponen UI saat memperbarui informasi.
 
 ### 1. Konten, Kontak & Copywriting → `src/data/schoolData.ts`
 

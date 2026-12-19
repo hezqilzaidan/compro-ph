@@ -7,7 +7,7 @@ import ScrollReveal from "@/components/site/ScrollReveal";
 import { useSiteUI } from "@/components/site/ui-context";
 
 /**
- * Section 3 — Kurikulum & Mitra Lembaga:
+ * Section 3: Kurikulum & Mitra Lembaga:
  * 2-column split intro + full-bleed infinite marquee band of transparent
  * partner logos (#EFF8FD, monochrome at rest, pauses & turns full-color on hover).
  */
@@ -57,11 +57,11 @@ export default function CurriculumSection() {
         </ScrollReveal>
       </div>
 
-      {/* Full-bleed infinite partner marquee band — monochrome at rest, pauses & colors on hover */}
+      {/* Full-bleed infinite partner marquee band: monochrome at rest, pauses & colors on hover */}
       <ScrollReveal>
         <div
           className="marquee-pause overflow-hidden bg-sky-tint py-10"
-          aria-label="Mitra dan lembaga pendukung TKIT Permata Hati"
+          aria-label="Mitra dan lembaga pendukung SPS Permata Hati"
         >
         <div className="animate-marquee flex w-max items-center">
           {[0, 1].map((duplicate) => (

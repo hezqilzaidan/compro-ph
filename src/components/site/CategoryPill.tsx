@@ -14,7 +14,7 @@ interface CategoryPillProps {
 }
 
 /**
- * Angled parallelogram category badge — signature BSJ editorial device.
+ * Angled parallelogram category badge (signature BSJ editorial device).
  */
 export default function CategoryPill({ category, color, className = "" }: CategoryPillProps) {
   return (

@@ -35,7 +35,7 @@ const activeChannels: ChannelLink[] = candidateSocials.filter(
 );
 
 /**
- * Section 8 — Clean institutional footer over a full-bleed photo with a
+ * Section 8: Clean institutional footer over a full-bleed photo with a
  * deep #081B33/90 atmospheric tint, lazy-loaded mini Google Maps embed,
  * active channels only (no dead # links), plus the angled trust/institutional bar.
  * `year` is stamped by the server page to keep Date access out of the
@@ -49,18 +49,18 @@ export default function Footer({ year }: { year: number }) {
       {/* Atmospheric photo backdrop */}
       <SafeImage
         src={mediaAssets.heroSlide4}
-        alt="Halaman TKIT Permata Hati"
+        alt="Halaman SPS Permata Hati"
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-primary-dark/90" />
 
       {/* Upper 3-column tier */}
       <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-10 px-5 py-16 md:px-8 lg:grid-cols-12 lg:gap-10">
-        {/* Column 1 — Brand + Contact Details + Active Channels */}
+        {/* Column 1: Brand + Contact Details + Active Channels */}
         <ScrollReveal className="text-white lg:col-span-4">
           <Logo />
           <p className="mt-4 max-w-[300px] text-[13.5px] leading-relaxed text-white/75">
-            {schoolInfo.tagline} — membangun generasi islami, cerdas, dan bahagia.
+            {schoolInfo.tagline}: membangun generasi islami, cerdas, dan bahagia.
           </p>
 
           <ul className="mt-6 space-y-3.5 text-[14px] leading-relaxed text-white/85">
@@ -110,7 +110,7 @@ export default function Footer({ year }: { year: number }) {
           </div>
         </ScrollReveal>
 
-        {/* Column 2 — Location + Lazy-Loaded Mini Google Maps Embed */}
+        {/* Column 2: Location + Lazy-Loaded Mini Google Maps Embed */}
         <ScrollReveal className="text-white lg:col-span-5" delayMs={60}>
           <h4 className="text-[12px] font-bold uppercase tracking-[0.2em] text-sky">
             Kunjungi Kami
@@ -130,7 +130,7 @@ export default function Footer({ year }: { year: number }) {
             </div>
             <iframe
               src={schoolInfo.mapsEmbedUrl}
-              title="Peta Lokasi TKIT / SPS Permata Hati Jatiwaringin Pondokgede Bekasi"
+              title="Peta Lokasi SPS Permata Hati Jatiwaringin Pondokgede Bekasi"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="relative z-10 block h-full w-full border-0"
@@ -152,7 +152,7 @@ export default function Footer({ year }: { year: number }) {
           </a>
         </ScrollReveal>
 
-        {/* Column 3 — Quick Links */}
+        {/* Column 3: Quick Links */}
         <ScrollReveal className="text-white lg:col-span-3 lg:text-right" delayMs={120}>
           <h4 className="text-[12px] font-bold uppercase tracking-[0.2em] text-sky">
             Tautan Cepat
@@ -163,9 +163,8 @@ export default function Footer({ year }: { year: number }) {
                 <button
                   type="button"
                   onClick={() => runAction(link.action)}
-                  className="group inline-flex items-center gap-2 text-[14px] font-medium text-white/85 transition-colors hover:text-white"
+                  className="text-[14px] font-medium text-white/85 transition-colors hover:text-[#009FE3]"
                 >
-                  <span className="h-px w-4 bg-sky/50 transition-all duration-300 group-hover:w-6 group-hover:bg-sky" />
                   {link.label}
                 </button>
               </li>
@@ -188,7 +187,7 @@ export default function Footer({ year }: { year: number }) {
           ))}
         </div>
         <p className="mt-6 text-center text-[12px] text-white/50">
-          © {year} {schoolInfo.name} · {schoolInfo.nameShort} — Seluruh hak cipta dilindungi.
+          © {year} {schoolInfo.name} · {schoolInfo.tagline}. Seluruh hak cipta dilindungi.
         </p>
       </div>
     </footer>

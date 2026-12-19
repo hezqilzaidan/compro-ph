@@ -63,13 +63,13 @@ function FactCardMosaic({
     >
       <SafeImage
         src={fact.image}
-        alt={`${fact.figure} — ${fact.label}`}
+        alt={`${fact.figure}: ${fact.label}`}
         className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
           fact.imagePositionClass ?? "object-center"
         }`}
       />
 
-      {/* Expanding #0B2545/95 panel — covers the card cleanly on hover/tap */}
+      {/* Expanding #0B2545/95 panel: covers the card cleanly on hover/tap */}
       <div
         className={`absolute inset-0 flex flex-col justify-end bg-primary/95 p-6 transition-all duration-500 ease-out ${
           expanded ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
@@ -86,7 +86,7 @@ function FactCardMosaic({
         </p>
       </div>
 
-      {/* Resting label tab — inset bottom-left, asymmetric rounded top-right */}
+      {/* Resting label tab: inset bottom-left, asymmetric rounded top-right */}
       <div
         className={`absolute bottom-0 left-0 max-w-[88%] rounded-tr-[18px] bg-primary px-5 py-3.5 transition-all duration-500 ease-out ${
           expanded ? "translate-y-6 opacity-0" : "translate-y-0 opacity-100"
@@ -226,7 +226,7 @@ function MobileFactsCarousel() {
         </div>
       </div>
 
-      {/* Viewport clipping track — CSS custom property keeps step width exact across breakpoints */}
+      {/* Viewport clipping track: CSS custom property keeps step width exact across breakpoints */}
       <div
         className="-mx-5 overflow-hidden px-5 pb-4 touch-pan-y [--slide-w:86%] sm:[--slide-w:56%] md:[--slide-w:46%]"
         onTouchStart={handleTouchStart}
@@ -275,7 +275,7 @@ function MobileFactsCarousel() {
 }
 
 /**
- * Section 2 — Keunggulan & Fakta: staggered 4-column × 2-row mosaic over an
+ * Section 2: Keunggulan & Fakta, staggered 4-column × 2-row mosaic over an
  * airy sky-blue wash with a subtle organic horizon wave at the top edge.
  * Renders only the active responsive track (desktop mosaic OR mobile carousel)
  * so zero hidden duplicate <img> elements linger in the DOM.
@@ -293,7 +293,7 @@ export default function FactsSection() {
       id="keunggulan"
       className="relative overflow-hidden bg-gradient-to-b from-[#F0F9FF] via-[#E8F6FE] to-[#FFFFFF] pb-20 pt-14 md:pb-24 md:pt-18"
     >
-      {/* Minimalist organic cloud/horizon wave accent — soft translucent white curves, zero outlines */}
+      {/* Minimalist organic cloud/horizon wave accent: soft translucent white curves, zero outlines */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 160"
@@ -323,12 +323,12 @@ export default function FactsSection() {
             Mendampingi Langkah Pertama Penuh Makna
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-body md:text-base">
-            Delapan alasan orang tua mempercayakan buah hatinya kepada TKIT Permata Hati.
+            Delapan alasan orang tua mempercayakan buah hatinya kepada SPS Permata Hati.
           </p>
         </ScrollReveal>
 
         {isDesktop ? (
-          /* Desktop — staggered 4-column × 2-row mosaic (columns 1 & 3 shifted up) */
+          /* Desktop: staggered 4-column × 2-row mosaic (columns 1 & 3 shifted up) */
           <div className="mt-24 flex gap-6">
             {[0, 1, 2, 3].map((column) => {
               const shifted = column === 0 || column === 2;
@@ -355,7 +355,7 @@ export default function FactsSection() {
 
         <ScrollReveal className="mt-12 flex justify-center md:mt-14" delayMs={60}>
           <AngledButton variant="dark" onClick={() => runAction("kontak")}>
-            Tentang TKIT Permata Hati
+            Tentang SPS Permata Hati
           </AngledButton>
         </ScrollReveal>
       </div>
