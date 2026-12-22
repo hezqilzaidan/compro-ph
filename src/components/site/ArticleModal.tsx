@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Download, X } from "lucide-react";
+import { CalendarDays, Download, Xmark } from "reicon-react";
 import { newsItems } from "@/data/schoolData";
 import SafeImage from "./SafeImage";
 import CategoryPill from "./CategoryPill";
@@ -68,7 +68,7 @@ export default function ArticleModal({ articleId, onClose, onCta }: ArticleModal
             aria-label="Tutup artikel"
             className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-primary shadow-md transition-colors hover:bg-sky hover:text-white"
           >
-            <X strokeWidth={1.6} className="h-5 w-5" />
+            <Xmark className="h-5 w-5" />
           </button>
         </div>
 
@@ -77,7 +77,7 @@ export default function ArticleModal({ articleId, onClose, onCta }: ArticleModal
           <div className="flex flex-wrap items-center gap-3">
             <CategoryPill category={article.category} color={article.categoryColor} />
             <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted">
-              <CalendarDays strokeWidth={1.6} className="h-4 w-4" />
+              <CalendarDays className="h-4 w-4" />
               {article.date}
             </span>
           </div>
@@ -109,7 +109,7 @@ export default function ArticleModal({ articleId, onClose, onCta }: ArticleModal
                   download="Flyer-PPDB-SPS-Permata-Hati.png"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-[12px] font-bold text-primary transition-colors hover:border-sky hover:bg-sky-tint hover:text-sky-deep"
                 >
-                  <Download strokeWidth={1.7} className="h-3.5 w-3.5 text-sky-deep" />
+                  <Download className="h-3.5 w-3.5 text-sky-deep" />
                   {article.downloadLabel}
                 </a>
               )}

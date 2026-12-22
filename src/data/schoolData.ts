@@ -12,17 +12,17 @@
  * ============================================================
  */
 
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "reicon-react";
 import {
-  BookMarked,
+  BookBookmark,
   BookOpen,
-  Blocks,
-  HeartHandshake,
-  Pencil,
+  Category,
+  HeartHand,
+  Leaf,
+  Pen,
   ShieldCheck,
-  Sprout,
   Users,
-} from "lucide-react";
+} from "reicon-react";
 
 /* ------------------------------------------------------------
    IDENTITAS SEKOLAH  (EDIT DI SINI)
@@ -82,12 +82,17 @@ export interface HeroSlide {
   id: string;
   image: string;
   alt: string;
-  /** Responsive object-position classes keeping children & teachers framed on mobile and desktop */
+  /** Responsive object-position classes keeping children & teachers framed inside the 4:3 stage */
   imagePositionClass: string;
-  /** Trapezoid overlay color (transitions with the active slide) */
+  /** Accent color associated with this slide */
   color: string;
   title: string;
+  /** Single keyword on the final line of `title` underscored with a subtle gold crayon curve */
+  highlightWord: string;
   subtitle: string;
+  /** Single contextual info card anchored on the photo stage */
+  cardBadge: string;
+  cardText: string;
   cta: string;
   /** Where the CTA leads: section id or "ppdb" / "kunjungan" action */
   ctaAction: "tentang" | "program" | "berita" | "kunjungan";
@@ -98,11 +103,14 @@ export const heroSlides: HeroSlide[] = [
     id: "slide-navy",
     image: "/images/hero.jpg",
     alt: "Siswa dan siswi SPS Permata Hati berseragam khas sekolah di ruang kelas",
-    imagePositionClass: "object-[50%_20%] sm:object-[62%_25%]",
+    imagePositionClass: "object-top",
     color: "#0B2545",
     title: "Menumbuhkan Generasi Islami, Cerdas & Bahagia",
+    highlightWord: "Bahagia",
     subtitle:
-      "Pendidikan anak usia dini terpadu yang memadukan akhlakul karimah, eksplorasi aktif, dan kasih sayang.",
+      "PAUD Islam Terpadu untuk usia 3-6 tahun (Playgroup, TK A & TK B) yang memadukan akhlakul karimah, tahfidz, dan eksplorasi sentra bermain.",
+    cardBadge: "Promo Gelombang 1",
+    cardText: "Potongan Rp 150.000 + Free SPP Juli 2027",
     cta: "Kenali Kami",
     ctaAction: "tentang",
   },
@@ -110,11 +118,14 @@ export const heroSlides: HeroSlide[] = [
     id: "slide-sky",
     image: "/images/pembelajaran2.jpg",
     alt: "Siswa SPS Permata Hati bermain balok kayu didampingi guru",
-    imagePositionClass: "object-[58%_72%] sm:object-[62%_56%]",
+    imagePositionClass: "object-[center_62%]",
     color: "#0077B6",
     title: "Belajar Bermakna Melalui Bermain",
+    highlightWord: "Bermain",
     subtitle:
-      "Pendekatan sentra dan Montessori Islami yang merangsang rasa ingin tahu, kemandirian, dan kerja sama.",
+      "Pendekatan sentra dan Montessori Islami untuk usia 3-6 tahun yang merangsang rasa ingin tahu, kemandirian, dan kerja sama.",
+    cardBadge: "Sentra & Montessori Islami",
+    cardText: "Senin - Jumat · 07.30 - 13.00 WIB",
     cta: "Program Belajar",
     ctaAction: "program",
   },
@@ -122,11 +133,14 @@ export const heroSlides: HeroSlide[] = [
     id: "slide-crimson",
     image: "/images/mengaji.jpg",
     alt: "Siswa SPS Permata Hati belajar mengaji Iqro dan mengenal huruf hijaiyah di kelas",
-    imagePositionClass: "object-[52%_52%] sm:object-[66%_48%]",
+    imagePositionClass: "object-[center_35%]",
     color: "#D91E2A",
     title: "Mengasah Kreativitas & Motorik Sejak Dini",
+    highlightWord: "Sejak Dini",
     subtitle:
-      "Aktivitas seni, sentra bermain, berkuda, panahan, dan camping yang membangun keberanian setiap anak.",
+      "Aktivitas mengaji Iqro', seni, sentra bermain, berkuda, panahan, dan camping yang membangun keberanian setiap anak.",
+    cardBadge: "Tahfidz & Iqro' Harian",
+    cardText: "Mengaji & Shalat Dhuha Setiap Pagi",
     cta: "Kegiatan Siswa",
     ctaAction: "berita",
   },
@@ -134,11 +148,14 @@ export const heroSlides: HeroSlide[] = [
     id: "slide-emerald",
     image: "/images/upacaraa.jpg",
     alt: "Upacara bendera siswa dan guru di halaman SPS Permata Hati",
-    imagePositionClass: "object-[58%_48%] sm:object-[65%_45%]",
+    imagePositionClass: "object-[center_42%]",
     color: "#157A4B",
     title: "Lingkungan Sekolah Aman & Ramah Anak",
+    highlightWord: "Ramah Anak",
     subtitle:
-      "Suasana belajar hangat bersama pendidik berdedikasi yang mendampingi tumbuh kembang buah hati Anda.",
+      "Suasana belajar hangat bersama pendidik berdedikasi yang mendampingi tumbuh kembang buah hati Anda secara penuh perhatian.",
+    cardBadge: "Sekolah Ramah Anak",
+    cardText: "Lingkungan Aman & Pendampingan 1:8",
     cta: "Jadwalkan Kunjungan",
     ctaAction: "kunjungan",
   },
@@ -270,18 +287,18 @@ export const factCards: FactCard[] = [
 ------------------------------------------------------------ */
 export interface Pillar {
   label: string;
-  icon: LucideIcon;
+  icon: IconComponent;
 }
 
 export const curriculumPillars: Pillar[] = [
   { label: "Kurikulum Merdeka PAUD", icon: BookOpen },
-  { label: "Pembiasaan Akhlakul Karimah", icon: HeartHandshake },
-  { label: "Tahfidz Juz 30 & Doa Harian", icon: BookMarked },
-  { label: "Sentra Bermain & Montessori", icon: Blocks },
+  { label: "Pembiasaan Akhlakul Karimah", icon: HeartHand },
+  { label: "Tahfidz Juz 30 & Doa Harian", icon: BookBookmark },
+  { label: "Sentra Bermain & Montessori", icon: Category },
   { label: "Sekolah Ramah Anak", icon: ShieldCheck },
   { label: "Kemitraan Parenting", icon: Users },
-  { label: "Eksplorasi Sains & Alam", icon: Sprout },
-  { label: "Kesiapan Calistung Menyenangkan", icon: Pencil },
+  { label: "Eksplorasi Sains & Alam", icon: Leaf },
+  { label: "Kesiapan Calistung Menyenangkan", icon: Pen },
 ];
 
 export interface PartnerLogo {

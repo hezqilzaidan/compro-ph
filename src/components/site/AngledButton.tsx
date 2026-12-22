@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { AngleRight, ArrowRight } from "reicon-react";
 
 interface BaseProps {
   /**
@@ -60,13 +60,11 @@ export default function AngledButton({
     <>
       <span>{children}</span>
       <span className="relative h-[18px] w-[18px] shrink-0 overflow-hidden" aria-hidden="true">
-        <ChevronRight
-          strokeWidth={1.6}
-          className="absolute inset-0 text-sky transition-all duration-300 ease-out group-hover/btn:-translate-x-4 group-hover/btn:opacity-0"
+        <AngleRight
+          className="absolute inset-0 h-[18px] w-[18px] text-sky transition-all duration-300 ease-out group-hover/btn:-translate-x-4 group-hover/btn:opacity-0"
         />
         <ArrowRight
-          strokeWidth={1.6}
-          className="absolute inset-0 translate-x-4 text-crimson opacity-0 transition-all duration-300 ease-out group-hover/btn:translate-x-[3px] group-hover/btn:opacity-100"
+          className="absolute inset-0 h-[18px] w-[18px] translate-x-4 text-crimson opacity-0 transition-all duration-300 ease-out group-hover/btn:translate-x-[3px] group-hover/btn:opacity-100"
         />
       </span>
     </>

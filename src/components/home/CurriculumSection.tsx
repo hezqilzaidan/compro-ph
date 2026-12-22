@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "reicon-react";
 import { curriculumIntro, partnerLogos } from "@/data/schoolData";
 import SafeImage from "@/components/site/SafeImage";
 import ScrollReveal from "@/components/site/ScrollReveal";
@@ -21,10 +21,7 @@ export default function CurriculumSection() {
       {/* Split intro */}
       <div className="mx-auto grid max-w-[1246px] grid-cols-1 gap-8 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-12">
         <ScrollReveal className="lg:col-span-5">
-          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-sky md:text-[14px]">
-            Kurikulum &amp; Pembiasaan
-          </p>
-          <h2 className="mt-3 text-3xl font-bold leading-[1.15] text-primary md:text-[40px]">
+          <h2 className="text-3xl font-bold leading-[1.15] text-primary md:text-[40px]">
             {curriculumIntro.heading}
           </h2>
         </ScrollReveal>
@@ -50,7 +47,6 @@ export default function CurriculumSection() {
           >
             {curriculumIntro.linkLabel}
             <ArrowRight
-              strokeWidth={1.6}
               className="h-[18px] w-[18px] text-crimson transition-transform duration-300 ease-out group-hover:translate-x-1"
             />
           </button>

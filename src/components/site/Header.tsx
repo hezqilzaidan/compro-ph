@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, MapPin, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Location, Whatsapp } from "reicon-react";
 import Logo from "./Logo";
 import NavDrawer from "./NavDrawer";
 import { useSiteUI } from "./ui-context";
@@ -24,10 +24,11 @@ interface PillMetrics {
 
 /**
  * Headroom scroll-aware institutional navbar:
- *  - scrollY <= 40                               : visible, transparent/frosted over hero
+ *  - scrollY <= 40                               : light high-contrast top state over bright Hero
  *  - Scrolling down (scrollY > 120, delta > 10)  : slides cleanly out (-translate-y-full, 200ms)
  *  - Scrolling up   (delta > 10)                 : slides back (translate-y-0) with solid #0B2545 navy
  *  - Auto-hide disabled while any drawer or modal overlay is open
+ *  - Center pill navigation visible from `lg` (1024px+) so laptop viewports never lose nav links
  */
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -125,23 +126,10 @@ export default function Header() {
     };
   }, []);
 
+  const isDarkSurface = scrolled;
+
   return (
     <>
-      <svg className="pointer-events-none fixed h-0 w-0" aria-hidden="true">
-        <defs>
-          <filter id="nav-goo-filter">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
-              result="goo"
-            />
-            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-          </filter>
-        </defs>
-      </svg>
-
       <header
         data-scrolled={scrolled ? "true" : "false"}
         data-visible={visible ? "true" : "false"}
@@ -149,53 +137,39 @@ export default function Header() {
           visible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        {/* Subtle top dark gradient scrim (only while transparent over the hero) */}
-        <div
-          className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/50 via-black/20 to-transparent transition-opacity duration-300 ${
-            scrolled ? "opacity-0" : "opacity-100"
-          }`}
-        />
-
         <div
           className={`relative transition-colors duration-300 ${
-            scrolled
+            isDarkSurface
               ? "border-b border-white/10 bg-primary shadow-[0_12px_32px_rgba(11,37,69,0.28)]"
-              : "bg-transparent"
+              : "border-b border-slate-200/60 bg-white/85 backdrop-blur-md"
           }`}
         >
           <div
-            className={`mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 transition-all duration-300 md:px-10 ${
-              scrolled ? "h-[68px] md:h-[72px]" : "h-[78px] md:h-[88px]"
+            className={`mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 transition-all duration-300 md:px-8 ${
+              scrolled ? "h-[68px] md:h-[72px]" : "h-[74px] md:h-[82px]"
             }`}
           >
-            {/* Left: borderless transparent logo with modern white stroke + hairline */}
-            <Logo tone="light" compact={scrolled} />
+            {/* Left: borderless transparent logo (dark ink over bright Hero, white stroke when scrolled) */}
+            <Logo tone={isDarkSurface ? "light" : "dark"} compact={scrolled} />
 
-            {/* Center: fluid GooeyNav-inspired pill track (desktop xl+) */}
-            <nav className="hidden xl:block" aria-label="Navigasi seksi">
+            {/* Center: fluid pill navigation visible from lg (1024px+) */}
+            <nav className="hidden lg:flex" aria-label="Navigasi seksi">
               <div
                 ref={navTrackRef}
                 onMouseLeave={() => setHoveredSection(null)}
-                className="relative flex items-center rounded-full bg-white/10 p-1 ring-1 ring-white/15 backdrop-blur-md"
+                className={`relative flex items-center rounded-full p-1 transition-colors duration-300 ${
+                  isDarkSurface
+                    ? "bg-white/10 ring-1 ring-white/15 backdrop-blur-md"
+                    : "border border-slate-200/80 bg-white/85 shadow-2xs backdrop-blur-md"
+                }`}
               >
-                <div
+                <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{ filter: "url(#nav-goo-filter)" }}
-                >
-                  <span
-                    className={`absolute bottom-1 top-1 rounded-full bg-white transition-all duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${
-                      pill.visible ? "scale-100 opacity-100" : "scale-75 opacity-0"
-                    }`}
-                    style={{ left: `${pill.left}px`, width: `${pill.width}px` }}
-                  />
-                  <span
-                    className={`absolute bottom-1 top-1 rounded-full bg-white shadow-[0_4px_16px_rgba(255,255,255,0.32)] transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1.16,0.36,1)] ${
-                      pill.visible ? "scale-100 opacity-100" : "scale-75 opacity-0"
-                    }`}
-                    style={{ left: `${pill.left}px`, width: `${pill.width}px` }}
-                  />
-                </div>
+                  className={`pointer-events-none absolute bottom-1 top-1 rounded-full transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${
+                    isDarkSurface ? "bg-white" : "bg-sky-tint"
+                  } ${pill.visible ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
+                  style={{ left: `${pill.left}px`, width: `${pill.width}px` }}
+                />
 
                 {primaryNavLinks.map((item) => {
                   const isSelected = currentFocus === item.action;
@@ -213,8 +187,14 @@ export default function Header() {
                         setActiveSection(item.action);
                         runAction(item.action);
                       }}
-                      className={`relative z-10 rounded-full px-4 py-1.5 text-[13px] font-semibold tracking-wide transition-colors duration-200 ${
-                        isSelected ? "text-primary" : "text-white/90 hover:text-white"
+                      className={`relative z-10 rounded-full px-3.5 py-1.5 text-[13px] font-semibold tracking-wide transition-colors duration-200 xl:px-4 ${
+                        isDarkSurface
+                          ? isSelected
+                            ? "text-primary"
+                            : "text-white/90 hover:text-white"
+                          : isSelected
+                            ? "text-sky-deep"
+                            : "text-primary hover:text-sky-deep"
                       }`}
                     >
                       {item.label}
@@ -224,56 +204,89 @@ export default function Header() {
               </div>
             </nav>
 
-            {/* Right: utility actions, crisp CTA & asymmetrical 3-bar menu trigger */}
-            <nav className="flex items-center gap-4 md:gap-5" aria-label="Navigasi utama">
-              <div className="hidden items-center gap-5 lg:flex">
+            {/* Right: utility actions, crisp high-contrast CTA & 3-bar menu trigger */}
+            <nav className="flex items-center gap-3 md:gap-4" aria-label="Navigasi utama">
+              <div className="hidden items-center gap-4 xl:flex">
                 <button
                   type="button"
                   onClick={() => window.open(waAskLink, "_blank", "noopener,noreferrer")}
-                  className="group flex items-center gap-1.5 text-[13px] font-semibold text-white/85 transition-colors hover:text-white"
+                  className={`group flex items-center gap-1.5 text-[13px] font-semibold transition-colors ${
+                    isDarkSurface
+                      ? "text-white/85 hover:text-white"
+                      : "text-primary/85 hover:text-emerald"
+                  }`}
                 >
-                  <MessageSquare
-                    strokeWidth={1.6}
-                    className="h-[17px] w-[17px] text-white/70 transition-colors group-hover:text-sky"
+                  <Whatsapp
+                    className={`h-[17px] w-[17px] transition-colors ${
+                      isDarkSurface
+                        ? "text-white/75 group-hover:text-sky"
+                        : "text-emerald"
+                    }`}
                   />
                   Tanya Kami
                 </button>
                 <button
                   type="button"
                   onClick={() => openPpdb("kunjungan")}
-                  className="group flex items-center gap-1.5 text-[13px] font-semibold text-white/85 transition-colors hover:text-white"
+                  className={`group flex items-center gap-1.5 text-[13px] font-semibold transition-colors ${
+                    isDarkSurface
+                      ? "text-white/85 hover:text-white"
+                      : "text-primary/85 hover:text-sky-deep"
+                  }`}
                 >
-                  <MapPin
-                    strokeWidth={1.6}
-                    className="h-[17px] w-[17px] text-white/70 transition-colors group-hover:text-sky"
+                  <Location
+                    className={`h-[17px] w-[17px] transition-colors ${
+                      isDarkSurface
+                        ? "text-white/75 group-hover:text-sky"
+                        : "text-sky-deep"
+                    }`}
                   />
                   Kunjungi
                 </button>
-                <button
-                  type="button"
-                  onClick={() => openPpdb("info")}
-                  className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[12.5px] font-bold uppercase tracking-[0.06em] text-primary shadow-sm transition-all duration-200 hover:bg-sky hover:text-white"
-                >
-                  Daftar PPDB
-                  <ArrowUpRight
-                    strokeWidth={1.8}
-                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </button>
               </div>
 
-              <span aria-hidden="true" className="hidden h-5 w-px bg-white/25 lg:block" />
+              <button
+                type="button"
+                onClick={() => openPpdb("info")}
+                className={`group hidden items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-bold tracking-[0.03em] shadow-xs transition-all duration-200 sm:inline-flex ${
+                  isDarkSurface
+                    ? "bg-white text-primary hover:bg-sky hover:text-white"
+                    : "bg-primary text-white hover:bg-sky"
+                }`}
+              >
+                <span>Daftar PPDB</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </button>
+
+              <span
+                aria-hidden="true"
+                className={`hidden h-5 w-px sm:block ${
+                  isDarkSurface ? "bg-white/25" : "bg-slate-200"
+                }`}
+              />
 
               <button
                 type="button"
                 onClick={openDrawer}
                 aria-label="Buka menu navigasi"
                 aria-expanded={drawerOpen}
-                className="group flex h-10 w-[42px] flex-col items-end justify-center gap-[6px] p-1 outline-none focus-visible:ring-2 focus-visible:ring-sky"
+                className="group flex h-10 w-[40px] flex-col items-end justify-center gap-[6px] p-1 outline-none focus-visible:ring-2 focus-visible:ring-sky"
               >
-                <span className="h-[2.5px] w-full rounded-full bg-white transition-all duration-300 ease-out group-hover:w-[78%]" />
-                <span className="h-[2.5px] w-[76%] rounded-full bg-white transition-all duration-300 ease-out group-hover:w-full" />
-                <span className="h-[2.5px] w-[54%] rounded-full bg-white transition-all duration-300 ease-out group-hover:w-[78%]" />
+                <span
+                  className={`h-[2.5px] w-full rounded-full transition-all duration-300 ease-out group-hover:w-[78%] ${
+                    isDarkSurface ? "bg-white" : "bg-primary"
+                  }`}
+                />
+                <span
+                  className={`h-[2.5px] w-[76%] rounded-full transition-all duration-300 ease-out group-hover:w-full ${
+                    isDarkSurface ? "bg-white" : "bg-primary"
+                  }`}
+                />
+                <span
+                  className={`h-[2.5px] w-[54%] rounded-full transition-all duration-300 ease-out group-hover:w-[78%] ${
+                    isDarkSurface ? "bg-white" : "bg-primary"
+                  }`}
+                />
               </button>
             </nav>
           </div>

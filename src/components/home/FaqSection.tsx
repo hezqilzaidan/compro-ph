@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { AngleDown, ArrowRight } from "reicon-react";
 import { faqItems, schoolInfo, waAskLink } from "@/data/schoolData";
 import AngledButton from "@/components/site/AngledButton";
 import ScrollReveal from "@/components/site/ScrollReveal";
@@ -19,52 +19,37 @@ export default function FaqSection() {
   return (
     <section id="faq" className="bg-white py-16 md:py-20">
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-10 px-5 md:px-8 lg:grid-cols-12 lg:gap-12">
-        {/* Left column: Header + Institutional Help Card */}
-        <ScrollReveal className="lg:col-span-5">
-          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-sky-deep md:text-[14px]">
-            Tanya Jawab PPDB
-          </p>
-          <h2 className="mt-3 text-3xl font-bold leading-[1.15] text-primary md:text-[42px]">
+        {/* Left column: Clean editorial header (no dark box card) */}
+        <ScrollReveal className="lg:sticky lg:top-28 lg:col-span-5">
+          <h2 className="text-3xl font-bold leading-[1.15] text-primary md:text-[42px]">
             Pertanyaan yang Sering Diajukan
           </h2>
-          <p className="mt-3.5 text-[15.5px] leading-relaxed text-body">
+          <p className="mt-4 text-[15.5px] leading-relaxed text-body">
             Informasi ringkas seputar syarat usia, jadwal harian, kunjungan observasi, dan promo
             gelombang PPDB Tahun Ajaran 2026/2027.
           </p>
 
-          {/* Compact institutional help card */}
-          <div className="mt-6 rounded-[15px] bg-primary p-7 text-white shadow-[0_20px_50px_rgba(11,37,69,0.12)]">
-            <h3 className="text-xl font-bold leading-snug text-white">
-              Masih ada pertanyaan seputar PPDB?
-            </h3>
-            <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/80">
-              Tim admin {schoolInfo.name} siap membantu Anda melalui WhatsApp atau jadwal
-              kunjungan langsung ke sekolah.
-            </p>
+          <div className="mt-7 flex flex-col items-start gap-4">
+            <AngledButton
+              variant="dark"
+              href={waAskLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[13px]"
+            >
+              Hubungi Admin · {schoolInfo.whatsappDisplay}
+            </AngledButton>
 
-            <div className="mt-6 flex flex-col items-start gap-4">
-              <AngledButton
-                variant="on-dark"
-                href={waAskLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full justify-between !px-5 text-[12px] !tracking-[0.6px] whitespace-nowrap sm:!px-7 sm:text-[13px] sm:!tracking-[1px]"
-              >
-                Chat Admin WA · {schoolInfo.whatsappDisplay}
-              </AngledButton>
-
-              <button
-                type="button"
-                onClick={() => openPpdb("kunjungan")}
-                className="group inline-flex items-center gap-2 text-[13.5px] font-semibold text-white/90 underline-offset-4 transition-colors hover:text-sky hover:underline"
-              >
-                Daftar PPDB / Jadwalkan Kunjungan
-                <ArrowRight
-                  strokeWidth={1.6}
-                  className="h-4 w-4 text-sky transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => openPpdb("kunjungan")}
+              className="group inline-flex items-center gap-2 text-[13.5px] font-semibold text-primary underline-offset-4 transition-colors hover:text-sky-deep hover:underline"
+            >
+              Daftar PPDB / Jadwalkan Kunjungan
+              <ArrowRight
+                className="h-4 w-4 text-crimson transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </button>
           </div>
         </ScrollReveal>
 
@@ -97,8 +82,7 @@ export default function FaqSection() {
                       <span className="text-[15.5px] font-bold leading-snug text-primary md:text-[16.5px]">
                         {item.question}
                       </span>
-                      <ChevronDown
-                        strokeWidth={1.6}
+                      <AngleDown
                         aria-hidden="true"
                         className={`h-5 w-5 shrink-0 transition-transform duration-300 ease-out ${
                           isOpen ? "rotate-180 text-crimson" : "text-sky"

@@ -3,20 +3,19 @@
 import { useCallback, useState } from "react";
 import type { ComponentType } from "react";
 import {
+  AngleRight,
   ArrowRight,
   BookOpen,
-  ChevronRight,
+  Call,
   Clock,
-  FileEdit,
-  FileText,
+  DocumentText,
+  Edit,
   HelpCircle,
-  MapPin,
-  MessageCircle,
-  MessageSquare,
-  Phone,
+  Location,
   Search,
-  X,
-} from "lucide-react";
+  Whatsapp,
+  Xmark,
+} from "reicon-react";
 import Logo from "./Logo";
 import SafeImage from "./SafeImage";
 import { useSiteUI } from "./ui-context";
@@ -36,7 +35,7 @@ interface QuicklinkBadgeStyle {
 
 const quicklinkStyles: Record<string, QuicklinkBadgeStyle> = {
   "ppdb-info": {
-    icon: FileText,
+    icon: DocumentText,
     bgClass: "bg-red-50",
     iconClass: "text-crimson",
   },
@@ -51,7 +50,7 @@ const quicklinkStyles: Record<string, QuicklinkBadgeStyle> = {
     iconClass: "text-[#B45309]",
   },
   whatsapp: {
-    icon: MessageCircle,
+    icon: Whatsapp,
     bgClass: "bg-emerald-50",
     iconClass: "text-emerald",
   },
@@ -141,9 +140,8 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
               onClick={() => handleAction("whatsapp")}
               className="group flex items-center gap-2 text-[13px] font-semibold text-white/85 transition-colors hover:text-white"
             >
-              <MessageSquare
-                strokeWidth={1.6}
-                className="h-[18px] w-[18px] text-white/60 transition-colors group-hover:text-sky"
+              <Whatsapp
+                className="h-[18px] w-[18px] text-white/65 transition-colors group-hover:text-sky"
               />
               Tanya Kami
             </button>
@@ -152,9 +150,8 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
               onClick={() => handleAction("kunjungan")}
               className="group flex items-center gap-2 text-[13px] font-semibold text-white/85 transition-colors hover:text-white"
             >
-              <MapPin
-                strokeWidth={1.6}
-                className="h-[18px] w-[18px] text-white/60 transition-colors group-hover:text-sky"
+              <Location
+                className="h-[18px] w-[18px] text-white/65 transition-colors group-hover:text-sky"
               />
               Kunjungi Sekolah
             </button>
@@ -163,9 +160,8 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
               onClick={() => handleAction("ppdb-info")}
               className="group flex items-center gap-2 text-[13px] font-semibold text-white/85 transition-colors hover:text-white"
             >
-              <FileEdit
-                strokeWidth={1.6}
-                className="h-[18px] w-[18px] text-white/60 transition-colors group-hover:text-sky"
+              <Edit
+                className="h-[18px] w-[18px] text-white/65 transition-colors group-hover:text-sky"
               />
               Daftar PPDB
             </button>
@@ -178,7 +174,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
             aria-label="Tutup menu navigasi"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-sky text-white transition-transform duration-300 ease-out hover:rotate-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky focus-visible:ring-offset-2 focus-visible:ring-offset-primary-dark"
           >
-            <X strokeWidth={1.6} className="h-6 w-6" />
+            <Xmark className="h-6 w-6" />
           </button>
         </div>
 
@@ -189,7 +185,6 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
             <div className="lg:col-span-4">
               <div className="relative">
                 <Search
-                  strokeWidth={1.6}
                   className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted"
                 />
                 <input
@@ -225,7 +220,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
                           aria-hidden="true"
                           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] ${style.bgClass}`}
                         >
-                          <BadgeIcon size={18} strokeWidth={1.6} className={style.iconClass} />
+                          <BadgeIcon size={18} className={style.iconClass} />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[14.5px] font-bold text-primary transition-colors group-hover:text-sky-deep">
@@ -235,8 +230,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
                             {link.description}
                           </span>
                         </span>
-                        <ChevronRight
-                          strokeWidth={1.6}
+                        <AngleRight
                           className="h-[18px] w-[18px] shrink-0 text-sky opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100"
                         />
                       </button>
@@ -245,32 +239,80 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
                 })}
               </ul>
 
-              {/* Mini PPDB Promo Card anchoring left column */}
-              <div className="mt-6 rounded-[15px] border border-sky/20 bg-sky-tint p-4 shadow-sm">
-                <div className="overflow-hidden rounded-[10px] bg-white">
-                  <SafeImage
-                    src="/images/hero.jpg"
-                    alt="Siswa dan siswi SPS Permata Hati berseragam khas sekolah"
-                    className="h-[110px] w-full object-cover object-[center_20%]"
-                  />
+              {/* Mini PPDB Promo Card anchoring left column (warm Montessori PAUD style matching PPDBModal) */}
+              <div className="relative mt-6 overflow-hidden rounded-[18px] border border-sky/20 bg-gradient-to-br from-[#F4FAFE] via-[#EFF8FD] to-white shadow-sm">
+                {/* Thin 4-color Montessori ribbon along the top edge */}
+                <div className="flex h-1 w-full" aria-hidden="true">
+                  <span className="flex-1 bg-sky" />
+                  <span className="flex-1 bg-gold" />
+                  <span className="flex-1 bg-crimson" />
+                  <span className="flex-1 bg-emerald" />
                 </div>
-                <span className="mt-3.5 inline-flex items-center bg-crimson px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white [clip-path:polygon(7px_0,100%_0,calc(100%-7px)_100%,0_100%)]">
-                  PPDB 2026/2027 Dibuka
-                </span>
-                <p className="mt-2.5 text-sm font-bold leading-snug text-primary">
-                  Potongan Rp 150.000,- + Free SPP Juli 2027
-                </p>
-                <button
-                  type="button"
-                  onClick={() => handleAction("ppdb-info")}
-                  className="group/promo mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-crimson transition-colors hover:text-primary"
+
+                {/* Subtle minimalist geometric sun, shapes & cloud motif tucked bottom-right */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 180 100"
+                  fill="none"
+                  className="pointer-events-none absolute bottom-0 right-0 h-24 w-44 select-none"
                 >
-                  <span>Daftar Sekarang</span>
-                  <ArrowRight
-                    strokeWidth={1.6}
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover/promo:translate-x-1"
+                  <circle cx="146" cy="34" r="18" fill="#EAB308" fillOpacity="0.16" />
+                  <circle cx="108" cy="30" r="4.5" fill="#009FE3" fillOpacity="0.2" />
+                  <rect
+                    x="94"
+                    y="52"
+                    width="9"
+                    height="9"
+                    rx="2.5"
+                    transform="rotate(18 94 52)"
+                    fill="#D91E2A"
+                    fillOpacity="0.15"
                   />
-                </button>
+                  <path
+                    d="M72 100C84 78 106 70 126 78C136 60 158 54 180 64V100H72Z"
+                    fill="#009FE3"
+                    fillOpacity="0.09"
+                  />
+                  <path
+                    d="M108 100C118 84 136 78 154 84C162 74 172 72 180 76V100H108Z"
+                    fill="#FFFFFF"
+                    fillOpacity="0.85"
+                  />
+                </svg>
+
+                <div className="relative p-4">
+                  <div className="overflow-hidden rounded-[13px] bg-white ring-2 ring-white shadow-xs">
+                    <SafeImage
+                      src="/images/hero.jpg"
+                      alt="Siswa dan siswi SPS Permata Hati berseragam khas sekolah"
+                      className="h-[116px] w-full object-cover object-[center_20%]"
+                    />
+                  </div>
+
+                  <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-crimson/10 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-crimson">
+                      <span className="h-1.5 w-1.5 rounded-full bg-crimson" aria-hidden="true" />
+                      PPDB 2026/2027
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[10.5px] font-semibold text-primary ring-1 ring-slate-200/70">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald" aria-hidden="true" />
+                      Playgroup · TK A · TK B
+                    </span>
+                  </div>
+
+                  <p className="mt-2.5 text-[14.5px] font-bold leading-snug text-primary">
+                    Potongan Rp 150.000 + Free SPP Juli 2027
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => handleAction("ppdb-info")}
+                    className="group/promo mt-3.5 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-[12px] font-bold text-white transition-colors duration-200 hover:bg-sky"
+                  >
+                    <span>Daftar Sekarang</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/promo:translate-x-0.5" />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -296,8 +338,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
                         >
                           {menu.heading}
                         </span>
-                        <ChevronRight
-                          strokeWidth={1.6}
+                        <AngleRight
                           className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
                             isOpen
                               ? "rotate-90 text-sky-deep"
@@ -340,12 +381,12 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
         <div className="relative z-10 shrink-0 border-t border-slate-200/80 bg-white/85 px-6 py-4 backdrop-blur-sm md:px-12">
           <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-8 gap-y-2 text-[13px] font-medium text-body">
             <span className="inline-flex items-center gap-2">
-              <MapPin size={16} strokeWidth={1.6} className="shrink-0 text-sky" />
+              <Location size={16} className="shrink-0 text-sky" />
               <span>Jatiwaringin, Pondokgede, Bekasi</span>
             </span>
 
             <span className="inline-flex items-center gap-2">
-              <Clock size={16} strokeWidth={1.6} className="shrink-0 text-sky" />
+              <Clock size={16} className="shrink-0 text-sky" />
               <span>{schoolInfo.hours}</span>
             </span>
 
@@ -355,7 +396,7 @@ export default function NavDrawer({ open, onClose }: NavDrawerProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 font-bold text-primary transition-colors hover:text-emerald"
             >
-              <Phone size={16} strokeWidth={1.6} className="shrink-0 text-emerald" />
+              <Call size={16} className="shrink-0 text-emerald" />
               <span>{schoolInfo.whatsappDisplay}</span>
             </a>
           </div>

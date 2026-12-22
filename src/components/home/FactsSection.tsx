@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, TouchEvent } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { AngleLeft, AngleRight } from "reicon-react";
 import { factCards } from "@/data/schoolData";
 import type { FactCard } from "@/data/schoolData";
 import SafeImage from "@/components/site/SafeImage";
@@ -64,16 +64,14 @@ function FactCardMosaic({
       <SafeImage
         src={fact.image}
         alt={`${fact.figure}: ${fact.label}`}
-        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-          fact.imagePositionClass ?? "object-center"
-        }`}
+        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${fact.imagePositionClass ?? "object-center"
+          }`}
       />
 
       {/* Expanding #0B2545/95 panel: covers the card cleanly on hover/tap */}
       <div
-        className={`absolute inset-0 flex flex-col justify-end bg-primary/95 p-6 transition-all duration-500 ease-out ${
-          expanded ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-        }`}
+        className={`absolute inset-0 flex flex-col justify-end bg-primary/95 p-6 transition-all duration-500 ease-out ${expanded ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          }`}
       >
         <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky">
           {fact.label}
@@ -88,9 +86,8 @@ function FactCardMosaic({
 
       {/* Resting label tab: inset bottom-left, asymmetric rounded top-right */}
       <div
-        className={`absolute bottom-0 left-0 max-w-[88%] rounded-tr-[18px] bg-primary px-5 py-3.5 transition-all duration-500 ease-out ${
-          expanded ? "translate-y-6 opacity-0" : "translate-y-0 opacity-100"
-        }`}
+        className={`absolute bottom-0 left-0 max-w-[88%] rounded-tr-[18px] bg-primary px-5 py-3.5 transition-all duration-500 ease-out ${expanded ? "translate-y-6 opacity-0" : "translate-y-0 opacity-100"
+          }`}
       >
         <span className="block text-[10.5px] font-bold uppercase tracking-[0.16em] text-sky">
           {fact.label}
@@ -213,7 +210,7 @@ function MobileFactsCarousel() {
             aria-label="Kartu keunggulan sebelumnya"
             className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-primary/15 bg-white/90 text-primary transition-colors hover:border-sky hover:text-sky active:scale-95"
           >
-            <ChevronLeft strokeWidth={1.6} className="h-5 w-5" />
+            <AngleLeft className="h-5 w-5" />
           </button>
           <button
             type="button"
@@ -221,7 +218,7 @@ function MobileFactsCarousel() {
             aria-label="Kartu keunggulan berikutnya"
             className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-primary/15 bg-white/90 text-primary transition-colors hover:border-sky hover:text-sky active:scale-95"
           >
-            <ChevronRight strokeWidth={1.6} className="h-5 w-5" />
+            <AngleRight className="h-5 w-5" />
           </button>
         </div>
       </div>
@@ -236,11 +233,10 @@ function MobileFactsCarousel() {
       >
         <div
           style={trackStyle}
-          className={`flex will-change-transform ${
-            animate
+          className={`flex will-change-transform ${animate
               ? "transition-transform duration-350 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"
               : "transition-none"
-          }`}
+            }`}
         >
           {LOOP_SLIDES.map(({ fact, key }) => (
             <div
@@ -264,9 +260,8 @@ function MobileFactsCarousel() {
             aria-selected={idx === activeDot}
             aria-label={`Lihat keunggulan ${idx + 1}: ${fact.label}`}
             onClick={() => jumpToCard(idx)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              idx === activeDot ? "w-6 bg-sky" : "w-1.5 bg-primary/20 hover:bg-sky/50"
-            }`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${idx === activeDot ? "w-6 bg-sky" : "w-1.5 bg-primary/20 hover:bg-sky/50"
+              }`}
           />
         ))}
       </div>
@@ -316,10 +311,7 @@ export default function FactsSection() {
 
       <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-8">
         <ScrollReveal className="mx-auto max-w-2xl text-center">
-          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-sky md:text-[14px]">
-            Keunggulan &amp; Fakta
-          </p>
-          <h2 className="mt-3 text-3xl font-bold leading-[1.15] text-primary md:text-[46px]">
+          <h2 className="text-3xl font-bold leading-[1.15] text-primary md:text-[46px]">
             Mendampingi Langkah Pertama Penuh Makna
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-body md:text-base">
@@ -335,9 +327,8 @@ export default function FactsSection() {
               return (
                 <div
                   key={column}
-                  className={`flex min-w-0 flex-1 flex-col gap-6 ${
-                    shifted ? "-translate-y-16" : ""
-                  }`}
+                  className={`flex min-w-0 flex-1 flex-col gap-6 ${shifted ? "-translate-y-16" : ""
+                    }`}
                 >
                   <ScrollReveal delayMs={column * 50}>
                     <FactCardMosaic fact={factCards[column]} />

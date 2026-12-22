@@ -12,10 +12,7 @@ export default function TestimonialsSection() {
     <section id="testimoni" className="bg-[#F8FAFC] py-14 md:py-16">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <ScrollReveal className="max-w-2xl">
-          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-sky-deep md:text-[14px]">
-            Kata Orang Tua
-          </p>
-          <h2 className="mt-3 text-3xl font-bold leading-[1.15] text-primary md:text-[42px]">
+          <h2 className="text-3xl font-bold leading-[1.15] text-primary md:text-[42px]">
             Kepercayaan Orang Tua adalah Amanah Kami
           </h2>
           <p className="mt-3.5 text-[15.5px] leading-relaxed text-body">

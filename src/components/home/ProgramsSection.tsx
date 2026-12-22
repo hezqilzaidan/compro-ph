@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "reicon-react";
 import { programs } from "@/data/schoolData";
 import type { Program } from "@/data/schoolData";
 import SafeImage from "@/components/site/SafeImage";
@@ -40,7 +40,6 @@ function ProgramCard({ program, className = "" }: { program: Program; className?
         <span className="mt-5 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[1px] text-sky">
           Pelajari Program
           <ArrowRight
-            strokeWidth={1.6}
             className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
           />
         </span>
@@ -76,10 +75,7 @@ export default function ProgramsSection() {
 
       <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">
         <ScrollReveal className="mx-auto max-w-2xl text-center">
-          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-sky md:text-[14px]">
-            Program &amp; Jenjang Pendidikan
-          </p>
-          <h2 className="mt-3 text-3xl font-bold leading-[1.15] text-primary md:text-[42px]">
+          <h2 className="text-3xl font-bold leading-[1.15] text-primary md:text-[42px]">
             Dirancang untuk Menumbuhkan Potensi Terbaik Buah Hati
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-body md:text-base">
